@@ -1,1305 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <!-- Audit VULN-070: only this site's own script; no inline script, plugins or
        foreign forms. (frame-ancestors needs an HTTP header from the host.) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
-  <title>Photank — Private Phone Photo &amp; Video Backup</title>
-  <meta name="description"
-    content="Back up full-resolution iPhone &amp; Android photos, Live Photos, and 4K videos straight to your Mac, PC, or external SSD over Wi-Fi or USB-C. No cloud rent, SHA-256 verified.">
+  <title>Photank: back up your phone photos to your own computer</title>
+  <meta name="description" content="Photank backs up every photo and video from your iPhone or Android phone to your own computer at home. Full quality, no cloud.">
   <link rel="canonical" href="https://photank.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://photank.com/">
-  <meta property="og:title" content="Photank — Private Phone Photo &amp; Video Backup">
-  <meta property="og:description"
-    content="Back up full-resolution iPhone &amp; Android photos and 4K videos directly to your own computer or SSD over Wi-Fi or USB-C. Zero cloud fees, SHA-256 verified.">
-  <meta name="zerodaemon-release-base" content="https://github.com/talkwithravi/photank/releases/latest/download">
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f6f4ee;
-      --surface: #ffffff;
-      --surface-muted: #efece4;
-      --code-bg: #10292a;
-      --code-fg: #e4dfd3;
-      --border: rgba(16, 41, 42, 0.11);
-      --border-strong: rgba(16, 41, 42, 0.22);
-      --text: #10292a;
-      --text-muted: #4a5c5c;
-      --accent: #125254;
-      --accent-hover: #0c3d3f;
-      --btn-bg: #125254;
-      --btn-bg-hover: #0c3d3f;
-      --btn-text: #f7f3e7;
-      --accent-soft: rgba(18, 82, 84, 0.11);
-      --ok: #1d7a5b;
-      --ok-soft: rgba(29, 122, 91, 0.13);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 10px 28px -12px rgba(16, 41, 42, 0.11);
-      accent-color: var(--accent);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #071516;
-        --surface: #0e2021;
-        --surface-muted: #152b2c;
-        --code-bg: #051011;
-        --code-fg: #e4dfd3;
-        --border: rgba(247, 243, 231, 0.10);
-        --border-strong: rgba(247, 243, 231, 0.22);
-        --text: #f7f3e7;
-        --text-muted: #9db2b0;
-        --accent: #7fd1c4;
-        --accent-hover: #a6e3d8;
-        --btn-bg: #7fd1c4;
-        --btn-bg-hover: #a6e3d8;
-        --btn-text: #0b2e30;
-        --accent-soft: rgba(127, 209, 196, 0.16);
-        --ok: #5cc9a0;
-        --ok-soft: rgba(92, 201, 160, 0.16);
-        --shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.5);
-      }
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    :target {
-      scroll-margin-top: 4.25rem;
-    }
-
-    body {
-      margin: 0;
-      min-block-size: 100dvb;
-      background:
-        radial-gradient(56rem 22rem at 50% -6rem, var(--accent-soft), transparent 70%),
-        var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.55;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 3px;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
-      background: var(--surface-muted);
-      padding: 0.08rem 0.32rem;
-      border-radius: 5px;
-    }
-
-    pre code {
-      background: transparent;
-      padding: 0;
-      font-size: inherit;
-    }
-
-    :focus-visible {
-      outline: 2.5px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .sr-only {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .container {
-      inline-size: min(58rem, 100% - 2rem);
-      margin-inline: auto;
-    }
-
-    /* Compact Header */
-    .site-header {
-      border-block-end: 1px solid var(--border);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 10;
-    }
-
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem 1.2rem;
-      padding-block: 0.7rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-weight: 750;
-      font-size: 1.05rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      inline-size: 1.9rem;
-      block-size: 1.9rem;
-      border-radius: 8px;
-      background: url("icon-128.png") center / cover no-repeat;
-    }
-
-    .nav-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.25rem 1.1rem;
-    }
-
-    .nav-list a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding-block: 0.25rem;
-    }
-
-    .nav-list a:hover {
-      color: var(--text);
-    }
-
-    /* Main Flow */
-    main {
-      padding-block: clamp(1.75rem, 1.2rem + 2.2vw, 3rem) 3.5rem;
-      display: grid;
-      gap: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);
-    }
-
-    .hero {
-      display: grid;
-      gap: 1rem;
-      justify-items: start;
-    }
-
-    .eyebrow {
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.26rem 0.7rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(1.95rem, 1.35rem + 2.2vw, 3rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      max-inline-size: 20ch;
-    }
-
-    .lead {
-      margin: 0;
-      font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.12rem);
-      color: var(--text-muted);
-      max-inline-size: 56ch;
-    }
-
-    /* 2-Step Quick Download Cards */
-    .setup-grid {
-      inline-size: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
-      gap: 1rem;
-      margin-block-start: 0.35rem;
-    }
-
-    .setup-card {
-      grid-row: span 4;
-      display: grid;
-      grid-template-rows: auto auto auto 1fr;
-      grid-template-rows: subgrid;
-      gap: 0.7rem;
-      padding: 1.25rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-    }
-
-    .step-pill {
-      justify-self: start;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.22rem 0.62rem;
-      border-radius: 999px;
-    }
-
-    .setup-card h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      letter-spacing: -0.015em;
-    }
-
-    .setup-card p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .os-desc-wrap {
-      display: grid;
-      gap: 0.6rem;
-      align-content: start;
-    }
-
-    .os-switch {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      justify-self: start;
-    }
-
-    .os-chip {
-      min-block-size: 1.95rem;
-      padding: 0.22rem 0.68rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-muted);
-      color: var(--text);
-      font: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .os-chip[aria-pressed="true"] {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      align-self: end;
-      gap: 0.6rem;
-      padding-block-start: 0.2rem;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-block-size: 2.75rem;
-      padding: 0.6rem 1.15rem;
-      border-radius: var(--radius-sm);
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-    }
-
-    .btn-primary:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-block-size: 2.75rem;
-      padding: 0.6rem 0.95rem;
-      border-radius: var(--radius-sm);
-      background: var(--surface-muted);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      font: inherit;
-      font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent);
-    }
-
-    /* Sections */
-    .section {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .section h2 {
-      margin: 0;
-      font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
-      letter-spacing: -0.02em;
-    }
-
-    /* Visual Flow Panel */
-    .viz-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      padding: clamp(1rem, 0.75rem + 1vw, 1.35rem);
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .viz-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-    }
-
-    .viz-mode-note {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .arch-svg-wrap {
-      inline-size: 100%;
-      overflow-x: auto;
-    }
-
-    .arch-svg {
-      display: block;
-      inline-size: 100%;
-      min-inline-size: 600px;
-      block-size: auto;
-    }
-
-    .key-points {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-      gap: 0.85rem;
-      padding-block-start: 0.85rem;
-      border-block-start: 1px solid var(--border);
-    }
-
-    .key-point {
-      display: grid;
-      gap: 0.25rem;
-      align-content: start;
-    }
-
-    .key-point strong {
-      font-size: 0.92rem;
-    }
-
-    .key-point p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    /* 4-Step Visual Onboarding */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-      gap: 0.9rem;
-    }
-
-    .onboard-step {
-      display: grid;
-      align-content: start;
-      gap: 0.6rem;
-      padding: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .step-illustration {
-      inline-size: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: var(--radius-sm);
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      padding: 0.35rem;
-    }
-
-    .step-illustration svg {
-      inline-size: 100%;
-      block-size: 100%;
-      display: block;
-    }
-
-    .step-header-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      inline-size: 1.65rem;
-      block-size: 1.65rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.82rem;
-      flex: none;
-    }
-
-    .onboard-step h3 {
-      margin: 0;
-      font-size: 0.96rem;
-    }
-
-    .onboard-step p {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    /* Disclosures & FAQ (modern-web-guidance: accordion) */
-    .faq-list {
-      display: grid;
-      gap: 0.55rem;
-    }
-
-    details {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1.05rem;
-    }
-
-    summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::before {
-      content: "";
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      flex: none;
-      border-inline-end: 2px solid var(--accent);
-      border-block-end: 2px solid var(--accent);
-      rotate: -45deg;
-      transform-origin: center;
-    }
-
-    details[open] > summary::before {
-      rotate: 45deg;
-    }
-
-    details::details-content {
-      interpolate-size: allow-keywords;
-      overflow: clip;
-      contain: layout;
-    }
-
-    details:not([open])::details-content {
-      block-size: 0;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      summary::before {
-        transition: rotate 0.2s ease;
-      }
-
-      details::details-content {
-        transition: block-size 0.25s ease, content-visibility 0.25s ease, display 0.25s ease;
-        transition-behavior: allow-discrete;
-      }
-    }
-
-    details p,
-    details ol,
-    details ul {
-      margin: 0.6rem 0 0;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    details ol,
-    details ul {
-      padding-inline-start: 1.2rem;
-      display: grid;
-      gap: 0.3rem;
-    }
-
-    /* Copy Control */
-    .copyable {
-      display: flex;
-      align-items: start;
-      gap: 0.6rem;
-      background: var(--code-bg);
-      color: var(--code-fg);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem 0.9rem;
-      min-inline-size: 0;
-      margin-block: 0.55rem;
-    }
-
-    .copyable pre {
-      margin: 0;
-      flex: 1 1 auto;
-      min-inline-size: 0;
-      overflow-x: auto;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      color: var(--code-fg);
-    }
-
-    .copy {
-      position: relative;
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .copy-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      min-block-size: 1.9rem;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.1);
-      color: #f7f3e7;
-      font: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .copy-button:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .copy-button .icon-check {
-      display: none;
-    }
-
-    .copy-button[data-copied] {
-      border-color: rgba(127, 209, 196, 0.55);
-      background: rgba(36, 133, 127, 0.22);
-    }
-
-    .copy-button[data-copied] .icon-copy {
-      display: none;
-    }
-
-    .copy-button[data-copied] .icon-check {
-      display: inline-block;
-    }
-
-    .btn-ghost[data-copied] {
-      border-color: var(--ok);
-    }
-
-    .tip {
-      position: absolute;
-      inset-block-end: calc(100% + 0.35rem);
-      inset-inline-end: 0;
-      padding: 0.18rem 0.5rem;
-      border-radius: 6px;
-      background: #051011;
-      color: #ffffff;
-      font-size: 0.74rem;
-      font-weight: 600;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.15s ease;
-    }
-
-    :is(.copy-button, .btn-ghost):is([data-copied], [data-failed])+.tip {
-      opacity: 1;
-    }
-
-    /* Responsive Binaries Table */
-    .table-wrapper {
-      overflow: auto;
-      max-inline-size: 100%;
-      container-type: inline-size;
-      margin-block-start: 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-    }
-
-    .binaries-table {
-      inline-size: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.86rem;
-      --label-2: "Package";
-      --label-3: "Size";
-      --label-4: "Status";
-      --label-5: "SHA-256";
-      --label-6: "Download";
-    }
-
-    .binaries-table thead th {
-      text-align: start;
-      padding: 0.6rem 0.8rem;
-      background: var(--surface-muted);
-      color: var(--text-muted);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      border-block-end: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    .binaries-table tbody th,
-    .binaries-table tbody td {
-      padding: 0.6rem 0.8rem;
-      border-block-end: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    .binaries-table tbody th {
-      text-align: start;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .binaries-table tbody tr:last-child th,
-    .binaries-table tbody tr:last-child td {
-      border-block-end: 0;
-    }
-
-    .sha-chip {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: var(--surface-muted);
-      padding: 0.12rem 0.4rem;
-      border-radius: 5px;
-      white-space: nowrap;
-    }
-
-    .badge {
-      display: inline-flex;
-      padding: 0.12rem 0.5rem;
-      border-radius: 999px;
-      font-size: 0.73rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .badge-ok {
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-
-    .badge-beta {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .dl-btn:hover {
-      background: var(--btn-bg-hover);
-    }
-
-    .link-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.1rem;
-      margin-block-start: 0.65rem;
-      font-size: 0.86rem;
-    }
-
-    @container (width < 620px) {
-      .binaries-table,
-      .binaries-table thead,
-      .binaries-table tbody,
-      .binaries-table tr,
-      .binaries-table th,
-      .binaries-table td {
-        display: block;
-      }
-
-      .binaries-table thead {
-        display: none;
-      }
-
-      .binaries-table tr {
-        margin: 0.6rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        overflow: hidden;
-      }
-
-      .binaries-table tbody th {
-        background: var(--surface-muted);
-        border-block-end: 1px solid var(--border);
-      }
-
-      .binaries-table tbody td {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.45rem 0.75rem;
-      }
-
-      .binaries-table td::before {
-        font-weight: 600;
-        color: var(--text-muted);
-        font-size: 0.78rem;
-      }
-
-      .binaries-table td:nth-child(2)::before { content: var(--label-2) ": "; }
-      .binaries-table td:nth-child(3)::before { content: var(--label-3) ": "; }
-      .binaries-table td:nth-child(4)::before { content: var(--label-4) ": "; }
-      .binaries-table td:nth-child(5)::before { content: var(--label-5) ": "; }
-      .binaries-table td:nth-child(6)::before { content: var(--label-6) ": "; }
-    }
-
-    /* Footer */
-    footer {
-      border-block-start: 1px solid var(--border);
-      padding-block: 1.25rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem 1.25rem;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .tip {
-        transition: none;
-      }
-    }
-  </style>
+  <meta property="og:title" content="Photank: private photo backup">
+  <meta property="og:description" content="Every photo and video on your phone, saved in full quality to your own computer.">
+  <meta property="og:image" content="https://photank.com/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Empty until a release is published. Then, for example:
+       https://github.com/talkwithravi/photank/releases/latest/download -->
+  <meta name="photank-release-base" content="">
+  <link rel="stylesheet" href="site.css">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span>Photank</span>
-      </a>
-      <nav aria-label="On this page">
-        <ul class="nav-list">
-          <li><a href="#how-it-works">How it works</a></li>
-          <li><a href="#onboarding">Setup</a></li>
-          <li><a href="#downloads">Downloads</a></li>
-          <li><a href="#faq">FAQ &amp; Privacy</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="wrap site-header">
+    <a class="brand" href="./"><img src="icon-128.png" alt="" width="36" height="36">Photank</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#questions">Questions</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
   </header>
 
-  <main id="top" class="container">
-    <!-- 1. Hero & Direct Download -->
-    <section class="hero" aria-labelledby="hero-title">
-      <span class="eyebrow">macOS, iPhone &amp; Android &middot; Windows &amp; Linux Beta</span>
-      <h1 id="hero-title">Back up your phone photos straight to your own computer.</h1>
-      <p class="lead">
-        Full-resolution photos, Live Photos, and 4K videos over home Wi-Fi or USB-C. No cloud subscription, no lock-in,
-        and byte-for-byte SHA-256 verification before you free up phone space.
-      </p>
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1>Your photos, safe on your own computer.</h1>
+        <p class="lead">Photank backs up every photo and video from your phone to your computer at home. Full quality, and no cloud.</p>
 
-      <div id="install" class="setup-grid">
-        <article class="setup-card">
-          <span id="os-step-pill" class="step-pill">Step 1 &middot; On your Mac</span>
-          <h2>Install Photank Desktop</h2>
-          <div class="os-desc-wrap">
-            <p id="os-desc">
-              One universal Mac installer (Apple Silicon M1&ndash;M4 &amp; Intel). Double-click to install, choose
-              <code>~/Pictures/Photank-Vault</code> or an external SSD, and open your Pair QR code.
+        <div class="get" id="install">
+          <div id="soon">
+            <p><strong>Coming soon</strong></p>
+            <p>Photank is in private testing on iPhone, Android and Mac. You will be able to download it here.</p>
+          </div>
+          <div id="released" hidden>
+            <a class="btn" id="download" href="#install">Download</a>
+            <p id="download-note"></p>
+            <p class="others">Also for
+              <a data-download="mac" href="#install">Mac</a>,
+              <a data-download="windows" href="#install">Windows</a>,
+              <a data-download="linux" href="#install">Linux</a> and
+              <a data-download="android" href="#install">Android</a>.
+              <a data-download="checksums" href="#install">Checksums</a>
             </p>
-            <div class="os-switch" role="group" aria-label="Choose computer operating system">
-              <button type="button" class="os-chip" data-os="mac" aria-pressed="true">Mac</button>
-              <button type="button" class="os-chip" data-os="windows" aria-pressed="false">Windows (Beta)</button>
-              <button type="button" class="os-chip" data-os="linux" aria-pressed="false">Linux (Beta)</button>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a id="desktop-download-link" class="btn-primary" href="releases/latest/Photank-Mac.pkg"
-              download="Photank-Mac.pkg">
-              Download Mac Installer (.pkg &middot; 14 MB)
-            </a>
-          </div>
-        </article>
-
-        <article class="setup-card">
-          <span id="phone-step-pill" class="step-pill">Step 2 &middot; On your Android Phone</span>
-          <h2>Get the mobile app &amp; scan QR</h2>
-          <div class="os-desc-wrap">
-            <p id="phone-desc">
-              Install from Google Play once live for automatic updates, or use the direct signed APK (44 MB) below for
-              manual setup (standalone signing key: switching to Play later requires reinstalling).
-            </p>
-            <div class="os-switch" role="group" aria-label="Choose phone operating system">
-              <button type="button" class="os-chip" data-phone="android" aria-pressed="true">Android</button>
-              <button type="button" class="os-chip" data-phone="ios" aria-pressed="false">iPhone</button>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a id="phone-download-link" class="btn-primary" href="releases/latest/Photank.apk" download="Photank.apk">
-              Download Direct Android APK (44 MB)
-            </a>
-            <span class="copy" id="apk-copy-wrap">
-              <button type="button" class="btn-ghost" command="--copy" commandfor="apk-share-url">
-                Copy Phone Link
-              </button>
-              <span class="tip" role="status"></span>
-            </span>
-          </div>
-          <input id="apk-share-url" type="hidden" value="releases/latest/Photank.apk">
-        </article>
-      </div>
-    </section>
-
-    <!-- 2. How It Works Visualization -->
-    <section id="how-it-works" class="section" aria-labelledby="how-title">
-      <h2 id="how-title">How it works</h2>
-      <div class="viz-panel">
-        <div class="viz-toolbar">
-          <div class="os-switch" role="group" aria-label="Preview transfer mode">
-            <button type="button" class="os-chip" data-transport="wifi" aria-pressed="true">Home Wi-Fi</button>
-            <button type="button" class="os-chip" data-transport="usb" aria-pressed="false">USB-C Direct</button>
-          </div>
-          <p id="transport-note" class="viz-mode-note">
-            Auto-discovers your computer on home Wi-Fi (mDNS) &mdash; tops up overnight while charging or whenever you open Photank.
-          </p>
-        </div>
-
-        <div class="arch-svg-wrap">
-          <svg class="arch-svg" viewBox="0 0 860 190" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
-            <title id="arch-svg-title">Photank direct local backup flow</title>
-            <desc id="arch-svg-desc">Photos and 4K videos move directly from your iPhone or Android phone over an encrypted local Wi-Fi or USB-C TLS 1.3 tunnel into plain folders on your Mac, PC, or external SSD.</desc>
-
-            <!-- Phone -->
-            <rect x="10" y="16" width="210" height="156" rx="14" fill="var(--surface-muted)" stroke="var(--border-strong)" stroke-width="1.5" />
-            <rect x="28" y="34" width="34" height="56" rx="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
-            <circle cx="45" cy="82" r="2.5" fill="var(--accent)" />
-            <text x="74" y="53" fill="var(--text)" font-size="14.5" font-weight="700" font-family="inherit">Your Phone</text>
-            <text x="74" y="71" fill="var(--text-muted)" font-size="11.5" font-family="inherit">iPhone &amp; Android</text>
-            <text x="28" y="116" fill="var(--text)" font-size="11.5" font-weight="600" font-family="inherit">Full-Resolution Originals</text>
-            <text x="28" y="135" fill="var(--text-muted)" font-size="11" font-family="inherit">HEIC, Live Photos, RAW, 4K</text>
-            <text x="28" y="153" fill="var(--text-muted)" font-size="11" font-family="inherit">EXIF dates &amp; GPS intact</text>
-
-            <!-- Arrow 1 -->
-            <line x1="220" y1="94" x2="296" y2="94" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="6 4" />
-            <polygon points="296,88 308,94 296,100" fill="var(--accent)" />
-
-            <!-- Tunnel -->
-            <rect x="310" y="24" width="240" height="140" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" />
-            <rect x="384" y="36" width="92" height="22" rx="11" fill="var(--accent)" />
-            <text id="viz-tunnel-badge" x="430" y="51" text-anchor="middle" fill="var(--btn-text)" font-size="10.5" font-weight="700" font-family="inherit">HOME WI-FI</text>
-            <text id="viz-tunnel-title" x="430" y="82" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700" font-family="inherit">Direct Local Tunnel</text>
-            <text id="viz-tunnel-sub1" x="430" y="104" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-family="inherit">TLS 1.3 + Mutually Pinned mTLS</text>
-            <text id="viz-tunnel-sub2" x="430" y="123" text-anchor="middle" fill="var(--text-muted)" font-size="11.5" font-family="inherit">mDNS Auto-Discovery &middot; Port 9443</text>
-            <text x="430" y="146" text-anchor="middle" fill="var(--ok)" font-size="11.5" font-weight="700" font-family="inherit">Zero Cloud &middot; SHA-256 Verified</text>
-
-            <!-- Arrow 2 -->
-            <line x1="550" y1="94" x2="626" y2="94" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="6 4" />
-            <polygon points="626,88 638,94 626,100" fill="var(--accent)" />
-
-            <!-- Computer / Vault -->
-            <rect x="640" y="16" width="210" height="156" rx="14" fill="var(--surface-muted)" stroke="var(--border-strong)" stroke-width="1.5" />
-            <rect x="658" y="36" width="44" height="30" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
-            <line x1="652" y1="71" x2="708" y2="71" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" />
-            <text x="716" y="50" fill="var(--text)" font-size="14.5" font-weight="700" font-family="inherit">Your Computer</text>
-            <text x="716" y="68" fill="var(--text-muted)" font-size="11.5" font-family="inherit">Mac, PC, or SSD</text>
-            <text x="658" y="106" fill="var(--text)" font-size="11.5" font-weight="600" font-family="inherit">Plain Photank-Vault/</text>
-            <text x="658" y="125" fill="var(--text-muted)" font-size="11" font-family="ui-monospace, monospace">Alex-iPhone/2026/12/</text>
-            <text x="658" y="143" fill="var(--text-muted)" font-size="11" font-family="ui-monospace, monospace">IMG_4821.HEIC + .MOV</text>
-            <text x="658" y="161" fill="var(--ok)" font-size="11" font-weight="700" font-family="inherit">0% Idle &middot; 1-Click 2nd Copy</text>
-          </svg>
-        </div>
-
-        <div class="key-points">
-          <div class="key-point">
-            <strong>Plain folders, zero lock-in</strong>
-            <p>Photos land as ordinary files in <code>~/Pictures/Photank-Vault</code> (or your external SSD). Open them
-              in Finder or Explorer anytime &mdash; no proprietary database.</p>
-          </div>
-          <div class="key-point">
-            <strong>Resumable &amp; safe to free up space</strong>
-            <p>Large 4K videos resume mid-file if interrupted. Photank only deletes a phone copy after confirming an
-              identical SHA-256 copy on your computer.</p>
-          </div>
-          <div class="key-point">
-            <strong>Private for the whole family</strong>
-            <p>Back up every phone in the house to one computer. Add extra phones with a 6-digit approval code; each
-              person's folder stays private unless they share an album.</p>
           </div>
         </div>
       </div>
+
+      <svg class="hero-art" viewBox="0 0 480 400" role="img" aria-label="Photos moving from a phone to a computer">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff7555"/><stop offset="0.5" stop-color="#a23a61"/><stop offset="1" stop-color="#380454"/>
+          </linearGradient>
+          <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d6bb8"/><stop offset="1" stop-color="#ffa069"/></linearGradient>
+          <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccbe8"/><stop offset="1" stop-color="#3f8f5f"/></linearGradient>
+          <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23356e"/><stop offset="1" stop-color="#f2a65a"/></linearGradient>
+        </defs>
+        <rect width="480" height="400" fill="url(#g)"/>
+        <!-- phone -->
+        <rect x="52" y="84" width="122" height="232" rx="22" fill="#fff"/>
+        <rect x="62" y="96" width="102" height="208" rx="13" fill="#f5eef0"/>
+        <g>
+          <rect x="70" y="106" width="41" height="41" rx="7" fill="url(#a)"/><rect x="115" y="106" width="41" height="41" rx="7" fill="url(#b)"/>
+          <rect x="70" y="151" width="41" height="41" rx="7" fill="url(#c)"/><rect x="115" y="151" width="41" height="41" rx="7" fill="url(#a)"/>
+          <rect x="70" y="196" width="41" height="41" rx="7" fill="url(#b)"/><rect x="115" y="196" width="41" height="41" rx="7" fill="url(#c)"/>
+          <rect x="70" y="248" width="86" height="28" rx="9" fill="#8f2a5b"/>
+          <text x="113" y="266.500" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Back up</text>
+        </g>
+        <!-- on the way -->
+        <path d="M184 200h32" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
+        <path d="m216 190 11 10-11 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- computer -->
+        <rect x="240" y="122" width="196" height="136" rx="13" fill="#fff"/>
+        <rect x="249" y="131" width="178" height="118" rx="7" fill="#f5eef0"/>
+        <path d="M222 264h232l-9 13a9 9 0 0 1-7 4H238a9 9 0 0 1-7-4z" fill="#fff"/>
+        <text x="260" y="152" fill="#2b1026" font-size="12.500" font-weight="700">Photos</text>
+        <rect x="260" y="162" width="36" height="36" rx="6" fill="url(#a)"/><rect x="300" y="162" width="36" height="36" rx="6" fill="url(#b)"/>
+        <rect x="340" y="162" width="36" height="36" rx="6" fill="url(#c)"/><rect x="380" y="162" width="36" height="36" rx="6" fill="url(#a)"/>
+        <rect x="260" y="202" width="36" height="36" rx="6" fill="url(#b)"/><rect x="300" y="202" width="36" height="36" rx="6" fill="url(#c)"/>
+        <rect x="340" y="202" width="36" height="36" rx="6" fill="url(#a)"/>
+        <circle cx="428" cy="126" r="19" fill="#23875f" stroke="#fff" stroke-width="4"/>
+        <path d="m420 126 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <section class="wrap" id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Install it twice</h3><p>Once on your computer and once on your phone.</p></li>
+        <li><h3>Connect them</h3><p>Your phone finds your computer on your home Wi&#8209;Fi. Check that both show the same code, then sign in.</p></li>
+        <li><h3>That's it</h3><p>New photos and videos are saved to your computer over your home Wi&#8209;Fi.</p></li>
+      </ol>
     </section>
 
-    <!-- 3. 4-Step Visual Onboarding -->
-    <section id="onboarding" class="section" aria-labelledby="onboarding-title">
-      <h2 id="onboarding-title">4-step setup</h2>
-      <div class="steps-grid">
-        <article class="onboard-step">
-          <div class="step-illustration" aria-hidden="true">
-            <svg viewBox="0 0 240 135">
-              <rect x="20" y="16" width="200" height="102" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
-              <rect x="20" y="16" width="200" height="22" rx="10" fill="var(--accent-soft)" />
-              <text x="120" y="31" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700" font-family="inherit">Photank Desktop</text>
-              <rect x="34" y="48" width="172" height="24" rx="6" fill="var(--surface-muted)" stroke="var(--border)" />
-              <text x="44" y="63" fill="var(--text)" font-size="9.5" font-family="ui-monospace, monospace">~/Pictures/Photank-Vault</text>
-              <rect x="34" y="82" width="96" height="22" rx="6" fill="var(--ok-soft)" />
-              <text x="82" y="97" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-weight="700" font-family="inherit">Port 9443 Ready</text>
-              <rect x="138" y="82" width="68" height="22" rx="6" fill="var(--accent)" />
-              <text x="172" y="97" text-anchor="middle" fill="var(--btn-text)" font-size="9.2" font-weight="700" font-family="inherit">Pair QR</text>
-            </svg>
-          </div>
-          <div class="step-header-row">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Install Desktop</h3>
-          </div>
-          <p>Run <code>Photank-Mac.pkg</code> (Mac), <code>Install-Photank.bat</code> (Windows), or
-            <code>./install.sh --bundle-dir .</code> (Linux). Pick your vault folder or SSD and allow local port
-            <code>9443</code>.</p>
-        </article>
-
-        <article class="onboard-step">
-          <div class="step-illustration" aria-hidden="true">
-            <svg viewBox="0 0 240 135">
-              <rect x="48" y="16" width="64" height="102" rx="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6" />
-              <rect x="60" y="38" width="40" height="40" rx="9" fill="var(--accent-soft)" />
-              <text x="80" y="63" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="800" font-family="inherit">P</text>
-              <text x="80" y="98" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700" font-family="inherit">iPhone</text>
-              <rect x="128" y="16" width="64" height="102" rx="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6" />
-              <rect x="140" y="38" width="40" height="40" rx="9" fill="var(--accent-soft)" />
-              <text x="160" y="63" text-anchor="middle" fill="var(--accent)" font-size="14" font-weight="800" font-family="inherit">P</text>
-              <text x="160" y="98" text-anchor="middle" fill="var(--text)" font-size="9.5" font-weight="700" font-family="inherit">Android</text>
-            </svg>
-          </div>
-          <div class="step-header-row">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Install Mobile App</h3>
-          </div>
-          <p>Install Photank on iPhone (App Store / TestFlight) or Android (Google Play / direct APK) and sign in with
-            Apple or Google so your computer keeps your folder tied to you.</p>
-        </article>
-
-        <article class="onboard-step">
-          <div class="step-illustration" aria-hidden="true">
-            <svg viewBox="0 0 240 135">
-              <rect x="30" y="26" width="72" height="72" rx="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6" />
-              <rect x="40" y="36" width="16" height="16" rx="2" fill="none" stroke="var(--text)" stroke-width="2.8" />
-              <rect x="76" y="36" width="16" height="16" rx="2" fill="none" stroke="var(--text)" stroke-width="2.8" />
-              <rect x="40" y="72" width="16" height="16" rx="2" fill="none" stroke="var(--text)" stroke-width="2.8" />
-              <rect x="64" y="60" width="8" height="8" fill="var(--accent)" />
-              <rect x="76" y="72" width="8" height="8" fill="var(--text)" />
-              <rect x="86" y="82" width="7" height="7" fill="var(--accent)" />
-              <line x1="108" y1="62" x2="134" y2="62" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" />
-              <polygon points="134,57 143,62 134,67" fill="var(--accent)" />
-              <rect x="146" y="34" width="66" height="56" rx="9" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.4" />
-              <text x="179" y="59" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="800" font-family="inherit">mTLS 1.3</text>
-              <text x="179" y="75" text-anchor="middle" fill="var(--ok)" font-size="9" font-weight="700" font-family="inherit">PINNED &#10003;</text>
-              <text x="120" y="116" text-anchor="middle" fill="var(--text-muted)" font-size="9.2" font-family="inherit">No IP addresses to type</text>
-            </svg>
-          </div>
-          <div class="step-header-row">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Scan QR to Pair</h3>
-          </div>
-          <p>Open Photank on your computer to show the Pair QR code, then tap <strong>Pair Desktop</strong> on your
-            phone and scan it. Pinned TLS 1.3 certificates exchange automatically.</p>
-        </article>
-
-        <article class="onboard-step">
-          <div class="step-illustration" aria-hidden="true">
-            <svg viewBox="0 0 240 135">
-              <rect x="24" y="22" width="192" height="90" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
-              <text x="38" y="44" fill="var(--text)" font-size="10" font-weight="700" font-family="inherit">Backing up 428 items&hellip;</text>
-              <rect x="38" y="54" width="164" height="9" rx="4.5" fill="var(--surface-muted)" />
-              <rect x="38" y="54" width="132" height="9" rx="4.5" fill="var(--ok)" />
-              <text x="38" y="80" fill="var(--ok)" font-size="9.8" font-weight="700" font-family="inherit">&#10003; SHA-256 Verified</text>
-              <rect x="38" y="89" width="116" height="15" rx="7.5" fill="var(--accent-soft)" />
-              <text x="96" y="100" text-anchor="middle" fill="var(--accent)" font-size="8.6" font-weight="700" font-family="inherit">Safe to Free Up Space</text>
-            </svg>
-          </div>
-          <div class="step-header-row">
-            <span class="step-num" aria-hidden="true">4</span>
-            <h3>Sync &amp; Free Space</h3>
-          </div>
-          <p>Grant Photos &amp; Local Network access. Plug in USB-C for a fast first offload or let Wi-Fi sync overnight
-            while charging. Verify any file or free up phone space safely.</p>
-        </article>
-      </div>
+    <section class="wrap">
+      <h2>Why people use it</h2>
+      <ul class="reasons">
+        <li><h3>Full quality</h3><p>Photos, Live Photos and 4K videos are saved exactly as they are on your phone. Nothing is shrunk.</p></li>
+        <li><h3>Normal folders</h3><p>Your photos are ordinary files in a folder you choose, even on an external drive. They are still yours if you stop using Photank.</p></li>
+        <li><h3>Free up space safely</h3><p>Photank removes a photo from your phone only when you ask, and only after checking that your computer has an identical copy.</p></li>
+        <li><h3>The whole family</h3><p>Back up every phone at home to one computer. Everyone gets their own folder, and nothing is shared unless they choose to.</p></li>
+      </ul>
     </section>
 
-    <!-- 4. All Downloads, Privacy & FAQ -->
-    <section id="downloads" class="section" aria-labelledby="more-title">
-      <h2 id="more-title">Downloads, Privacy &amp; FAQ</h2>
-      <div class="faq-list" id="faq">
-        <details>
-          <summary>All platform binaries, SHA-256 checksums &amp; terminal install commands (v1.0.0)</summary>
-          <div>
-            <div tabindex="0" role="region" aria-label="All release downloads" class="table-wrapper">
-              <table class="binaries-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Platform</th>
-                    <th scope="col">Package</th>
-                    <th scope="col">Size</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">SHA-256</th>
-                    <th scope="col">Download</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">macOS Universal (M1&ndash;M4 &amp; Intel)</th>
-                    <td><code>Photank-Mac.pkg</code></td>
-                    <td>14 MB</td>
-                    <td><span class="badge badge-ok">Tier-1 Verified</span></td>
-                    <td><span class="sha-chip">183f2463&hellip;be82c</span></td>
-                    <td><a class="dl-btn" href="releases/latest/Photank-Mac.pkg" download="Photank-Mac.pkg">Download .pkg<span class="sr-only"> for macOS Universal</span></a></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">macOS Apple Silicon (ARM64)</th>
-                    <td><code>photank-darwin-arm64.tar.gz</code></td>
-                    <td>6.9 MB</td>
-                    <td><span class="badge badge-ok">Tier-1 Verified</span></td>
-                    <td><span class="sha-chip">d99ecc16&hellip;304e</span></td>
-                    <td><a class="dl-btn" href="releases/latest/photank-darwin-arm64.tar.gz" download="photank-darwin-arm64.tar.gz">Download .tar.gz<span class="sr-only"> for macOS Apple Silicon</span></a></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">macOS Intel (x64)</th>
-                    <td><code>photank-darwin-amd64.tar.gz</code></td>
-                    <td>7.5 MB</td>
-                    <td><span class="badge badge-ok">Built &amp; Merged</span></td>
-                    <td><span class="sha-chip">ddd99def&hellip;cbee</span></td>
-                    <td><a class="dl-btn" href="releases/latest/photank-darwin-amd64.tar.gz" download="photank-darwin-amd64.tar.gz">Download .tar.gz<span class="sr-only"> for macOS Intel</span></a></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Windows 64-bit (x64)</th>
-                    <td><code>photank-windows-amd64.zip</code></td>
-                    <td>7.6 MB</td>
-                    <td><span class="badge badge-beta">Public Beta</span></td>
-                    <td><span class="sha-chip">63522938&hellip;20e2</span></td>
-                    <td><a class="dl-btn" href="releases/latest/photank-windows-amd64.zip" download="photank-windows-amd64.zip">Download .zip<span class="sr-only"> for Windows x64</span></a></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Windows ARM64</th>
-                    <td><code>photank-windows-arm64.zip</code></td>
-                    <td>6.8 MB</td>
-                    <td><span class="badge badge-beta">Public Beta</span></td>
-                    <td><span class="sha-chip">5d8f58d9&hellip;76b0</span></td>
-                    <td><a class="dl-btn" href="releases/latest/photank-windows-arm64.zip" download="photank-windows-arm64.zip">Download .zip<span class="sr-only"> for Windows ARM64</span></a></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Linux x64 (AMD64)</th>
-                    <td><code>photank-linux-amd64.tar.gz</code></td>
-                    <td>7.4 MB</td>
-                    <td><span class="badge badge-beta">Public Beta</span></td>
-                    <td><span class="sha-chip">b6d52c4b&hellip;6e89</span></td>
-                    <td><a class="dl-btn" href="releases/latest/photank-linux-amd64.tar.gz" download="photank-linux-amd64.tar.gz">Download .tar.gz<span class="sr-only"> for Linux x64</span></a></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Linux ARM64</th>
-                    <td><code>photank-linux-arm64.tar.gz</code></td>
-                    <td>6.6 MB</td>
-                    <td><span class="badge badge-beta">Public Beta</span></td>
-                    <td><span class="sha-chip">a5412846&hellip;0e2c</span></td>
-                    <td><a class="dl-btn" href="releases/latest/photank-linux-arm64.tar.gz" download="photank-linux-arm64.tar.gz">Download .tar.gz<span class="sr-only"> for Linux ARM64</span></a></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Android (Direct Signed APK)</th>
-                    <td><code>Photank.apk</code></td>
-                    <td>44 MB</td>
-                    <td><span class="badge badge-ok">Standalone Key</span></td>
-                    <td><span class="sha-chip">836356de&hellip;5f601</span></td>
-                    <td><a class="dl-btn" href="releases/latest/Photank.apk" download="Photank.apk">Download .apk<span class="sr-only"> for Android</span></a></td>
-                  </tr>
-                  <tr>
-                    <th scope="row">iPhone (iOS 15+)</th>
-                    <td><code>Photank</code></td>
-                    <td>3.3 MB JS</td>
-                    <td><span class="badge badge-ok">Tier-1 Verified</span></td>
-                    <td><span class="sha-chip">App Store / TestFlight</span></td>
-                    <td><a class="dl-btn" href="#onboarding">Setup Steps<span class="sr-only"> for iPhone</span></a></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <p id="cap-unix">macOS / Linux terminal install:</p>
-            <div class="copyable">
-              <pre role="region" aria-labelledby="cap-unix"
-                tabindex="0"><code id="cmd-unix">curl -fsSL https://releases.photank.com/latest/install.sh | bash -s -- --yes</code></pre>
-              <span class="copy">
-                <button type="button" class="copy-button" command="--copy" commandfor="cmd-unix">
-                  <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg>
-                  <span>Copy<span class="sr-only"> macOS or Linux install command</span></span>
-                </button>
-                <span class="tip" role="status"></span>
-              </span>
-            </div>
-
-            <p id="cap-win">Windows PowerShell install:</p>
-            <div class="copyable">
-              <pre role="region" aria-labelledby="cap-win"
-                tabindex="0"><code id="cmd-win">irm https://releases.photank.com/latest/install.ps1 | iex</code></pre>
-              <span class="copy">
-                <button type="button" class="copy-button" command="--copy" commandfor="cmd-win">
-                  <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                    <path d="M20 6 9 17l-5-5"></path>
-                  </svg>
-                  <span>Copy<span class="sr-only"> Windows PowerShell install command</span></span>
-                </button>
-                <span class="tip" role="status"></span>
-              </span>
-            </div>
-
-            <div class="link-row">
-              <a href="releases/latest/SHA256SUMS" download="SHA256SUMS">SHA256SUMS</a>
-              <a href="releases/latest/install.sh" download="install.sh">install.sh</a>
-              <a href="releases/latest/install.ps1" download="install.ps1">install.ps1</a>
-            </div>
-          </div>
-        </details>
-
-        <details>
-          <summary>Privacy &amp; security: what stays local and what Photank never collects</summary>
-          <div>
-            <p><strong>100% local by default:</strong> Your photos, videos, filenames, EXIF/GPS metadata, and paired
-              device list stay on your own computer. Photank has no cloud servers, no ads, and no third-party analytics.
-              Sign in with Apple or Google is verified locally by your computer only to keep your phone's folder tied to
-              you.</p>
-            <p><strong>Encryption:</strong> Every transfer uses TLS 1.3 with mutually pinned mTLS certificates and
-              SHA-256 verification. On disk, files are protected by your OS disk encryption (FileVault / BitLocker /
-              LUKS), or you can enable optional off-by-default <strong>Encrypted Disaster Vault</strong>
-              (<code>.rdv</code> AES-256-GCM blobs) to replicate to your own S3 bucket or Google Drive.</p>
-            <p><strong>Never collected:</strong> Photos, videos, thumbnails, file paths, GPS/EXIF metadata, name, email,
-              account ID, device name, IP address, Wi-Fi name, or error logs.</p>
-          </div>
-        </details>
-
-        <details>
-          <summary>How to delete your account &amp; data</summary>
-          <div>
-            <ol>
-              <li><strong>In the Mobile App:</strong> Open <strong>Photank &rarr; Settings &rarr; Account &amp; Devices
-                  &rarr; Delete Account</strong> and confirm. Your account, device bindings, mTLS permissions, and share
-                grants are removed immediately. Backed-up photos stay in an archived folder on your computer until you
-                delete them there.</li>
-              <li><strong>On your Computer:</strong> Remove your account entry in Photank Desktop settings
-                (<code>config.json</code> / <code>.resync-meta/accounts.json</code>) and delete your folder in the Vault
-                directory.</li>
-              <li><strong>Apple ID (optional):</strong> iPhone <strong>Settings &rarr; Your Name &rarr; Sign in with
-                  Apple &rarr; Photank &rarr; Stop Using Apple ID</strong>.</li>
-            </ol>
-          </div>
-        </details>
-
-        <details>
-          <summary>Where are photos saved, and how do I keep a 2nd copy?</summary>
-          <p>Photos save as plain files in <code>~/Pictures/Photank-Vault</code> (or an external USB-C SSD you pick in
-            Photank Desktop). Before using <em>Free up space</em> on your phone, keep a second copy via Photank
-            Desktop's 1-click <em>Copy to backup drive</em> mirror, macOS Time Machine, or Windows File History.</p>
-        </details>
-
-        <details>
-          <summary>iPhone auto-backup on arrival &amp; first-time permission prompts</summary>
-          <p><strong>iPhone arrival backup:</strong> Photank backs up overnight while charging and whenever opened. For
-            instant backup when you arrive home, create an Apple <strong>Shortcuts &rarr; Automation &rarr;
-              Arrive</strong> rule set to run immediately with action <strong>Open App &rarr; Photank</strong>.</p>
-          <p><strong>Permissions:</strong> Allow Local Network on macOS, Private Firewall port <code>9443</code> (and
-            SmartScreen <em>More info &rarr; Run anyway</em>) on Windows, <code>9443/tcp</code> + <code>5353/udp</code>
-            on Linux <code>ufw</code>, and browser app installs for direct Android APK.</p>
-        </details>
-      </div>
+    <section class="wrap" id="questions">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is it really private?</summary>
+        <p>Yes. Your photos go straight from your phone to your computer over an encrypted connection. There are no Photank servers, no ads and no third-party tracking.</p>
+        <p>You sign in with Google or Apple so your computer knows which phones are yours. No photos are sent to them. You can also choose to keep an encrypted extra copy in your own online storage; that is off unless you set it up. <a href="privacy.html">Read the privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Where are my photos saved?</summary>
+        <p>In <code>Pictures/Photank-Vault</code> on your computer, or any folder or external drive you pick.</p>
+      </details>
+      <details>
+        <summary>Should I keep a second copy?</summary>
+        <p>Yes, especially if you use Free up space, because your computer may then hold the only copy. Photank can copy everything to a backup drive, and Time Machine or File History work too.</p>
+      </details>
+      <details>
+        <summary>Does it back up by itself?</summary>
+        <p>Photank can back up in the background when you are home. Your phone decides when apps may do that, usually while charging. On iPhone, opening Photank starts a backup right away.</p>
+      </details>
+      <details>
+        <summary>Do I have to stop using iCloud or Google Photos?</summary>
+        <p>No. Photank works alongside them and gives you a full-quality copy at home.</p>
+      </details>
+      <details>
+        <summary>How do I delete my account?</summary>
+        <p>In the app, open Settings, then Account &amp; Devices, then Delete Account. <a href="delete-account.html">See all the steps</a>.</p>
+      </details>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span>Photank (<strong>photank.com</strong>) &middot; Private local photo &amp; video backup</span>
-      <span><a href="mailto:support@photank.com">support@photank.com</a></span>
-    </div>
+  <footer class="wrap site-footer">
+    <span>Photank</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="delete-account.html">Delete account</a>
+    <a href="mailto:support@photank.com">support@photank.com</a>
   </footer>
-
   <script src="site.js"></script>
 </body>
-
 </html>

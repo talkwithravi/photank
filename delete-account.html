@@ -3,30 +3,26 @@
 <head>
   <!-- Audit VULN-070: only this site's own script; no inline script, plugins or
        foreign forms. (frame-ancestors needs an HTTP header from the host.) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
   <title>Photank — Account &amp; Data Deletion</title>
-  <style>
-    :root { color-scheme: light dark; --bg: #f6f4ee; --surface: #ffffff; --border: rgba(16, 41, 42, 0.12); --text: #10292a; --muted: #4a5c5c; --accent: #125254; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #071516; --surface: #0e2021; --border: rgba(247, 243, 231, 0.10); --text: #f7f3e7; --muted: #9db2b0; --accent: #7fd1c4; }
-    }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    main { max-width: 760px; margin: 40px auto; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
-    h1, h2 { line-height: 1.3; }
-    a { color: var(--accent); }
-    ol, ul { padding-left: 20px; }
-    .meta { color: var(--muted); font-size: 0.9rem; }
-  </style>
+  <link rel="stylesheet" href="site.css">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
-  <main>
-    <p><a href="index.html">&larr; Back to Photank</a> &middot; <a href="privacy.html">Privacy Policy</a></p>
+  <header class="wrap site-header">
+    <a class="brand" href="./"><img src="icon-128.png" alt="" width="36" height="36">Photank</a>
+    <nav aria-label="Main">
+      <a href="./#how">How it works</a>
+      <a href="./#questions">Questions</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+  <main class="page">
     <h1>Account &amp; Data Deletion</h1>
     <p class="meta">Application: Photank (<code>com.photank.app</code>) &middot; Peer-to-Peer Companion Vault</p>
 
@@ -58,5 +54,11 @@
     <h2>Contact</h2>
     <p>Need help deleting your data? Email <a href="mailto:support@photank.com">support@photank.com</a>.</p>
   </main>
+  <footer class="wrap site-footer">
+    <span>Photank</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="delete-account.html">Delete account</a>
+    <a href="mailto:support@photank.com">support@photank.com</a>
+  </footer>
 </body>
 </html>

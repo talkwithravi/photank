@@ -1,0 +1,114 @@
+/* Colours are the app's (mobile/src/theme/index.ts); theme_contrast.test.ts checks they match. */
+:root {
+  color-scheme: light dark;
+  --bg: #faf6f7;
+  --surface: #ffffff;
+  --soft: #f5eef0;
+  --border: #e9dde2;
+  --text: #2b1026;
+  --muted: #67525f;
+  --accent: #8f2a5b;
+  --accent-hover: #6f1e46;
+  --on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #140a16;
+    --surface: #1f1222;
+    --soft: #2b1a2e;
+    --border: rgba(250, 240, 246, 0.14);
+    --text: #faf0f6;
+    --muted: #bba7b8;
+    --accent: #efa6cb;
+    --accent-hover: #f7cae0;
+    --on-accent: #2e0a22;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 1.5rem; }
+h3 { font-size: 1.125rem; margin: 0 0 0.35rem; letter-spacing: -0.01em; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+code { font-size: 0.9em; background: var(--soft); padding: 0.1em 0.35em; border-radius: 5px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Header and footer */
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+.brand:hover { color: var(--text); }
+.brand img { width: 36px; height: 36px; }
+nav { display: flex; gap: 1.25rem; }
+nav a { white-space: nowrap; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding-block: 0.6rem; }
+.site-footer { border-top: 1px solid var(--border); margin-top: 4rem; padding-block: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; color: var(--muted); font-size: 0.95rem; }
+.site-footer span { margin-right: auto; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; align-items: center; padding-block: 2.5rem 1rem; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: -0.035em; margin: 0 0 1rem; }
+.lead { font-size: 1.2rem; color: var(--muted); margin: 0 0 1.75rem; }
+.hero-art { width: 100%; height: auto; display: block; border-radius: 28px; }
+section.wrap { padding-top: 4rem; }
+
+/* Get it */
+.get { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.25rem 1.4rem; }
+.get p { margin: 0; color: var(--muted); }
+.get strong { color: var(--text); font-size: 1.1rem; }
+.btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; padding: 0.8rem 1.4rem; border-radius: 12px; margin: 0.25rem 0 0.75rem; }
+.btn:hover { background: var(--accent-hover); color: var(--on-accent); }
+.get .others { font-size: 0.95rem; }
+
+/* Steps and reasons */
+.steps, .reasons { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.steps { grid-template-columns: repeat(3, 1fr); counter-reset: step; }
+.reasons { grid-template-columns: repeat(2, 1fr); }
+.steps li, .reasons li { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; }
+.steps p, .reasons p { margin: 0; color: var(--muted); }
+.steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.9rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; }
+
+/* Questions */
+details { border-bottom: 1px solid var(--border); }
+details:first-of-type { border-top: 1px solid var(--border); }
+summary { cursor: pointer; font-weight: 650; font-size: 1.1rem; padding: 1rem 2rem 1rem 0; list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 0.4rem; top: 0.8rem; color: var(--accent); font-size: 1.5rem; line-height: 1.2; }
+details[open] summary::after { content: "\2212"; }
+details p { margin: 0 0 1rem; color: var(--muted); max-width: 46rem; }
+
+/* Privacy and account pages */
+.page { max-width: 760px; margin: 1rem auto 0; padding: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; }
+.page h1 { margin-top: 0; }
+.page h2 { font-size: 1.4rem; margin: 2rem 0 0.75rem; }
+.page table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+.page th, .page td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.meta { color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; gap: 2rem; padding-top: 1.25rem; }
+  .steps, .reasons { grid-template-columns: 1fr; }
+  .page { padding: 1.25rem; }
+}
+
+@media (max-width: 480px) {
+  nav a[href$="#how"] { display: none; } /* it is the next thing on the page */
+  section.wrap { padding-top: 3rem; }
+  .site-footer span { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
