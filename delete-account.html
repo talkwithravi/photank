@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Audit VULN-070: only this site's own script; no inline script, plugins or
+       foreign forms. (frame-ancestors needs an HTTP header from the host.) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <title>Photank — Account &amp; Data Deletion</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f6f4ee; --surface: #ffffff; --border: rgba(16, 41, 42, 0.12); --text: #10292a; --muted: #4a5c5c; --accent: #125254; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #071516; --surface: #0e2021; --border: rgba(247, 243, 231, 0.10); --text: #f7f3e7; --muted: #9db2b0; --accent: #7fd1c4; }
+    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 760px; margin: 40px auto; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    h1, h2 { line-height: 1.3; }
+    a { color: var(--accent); }
+    ol, ul { padding-left: 20px; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+  </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <main>
+    <p><a href="index.html">&larr; Back to Photank</a> &middot; <a href="privacy.html">Privacy Policy</a></p>
+    <h1>Account &amp; Data Deletion</h1>
+    <p class="meta">Application: Photank (<code>com.photank.app</code>) &middot; Peer-to-Peer Companion Vault</p>
+
+    <p>Photank stores account profiles (email address, optional display name, linked device IDs, and sharing grants) exclusively on your paired companion desktop computer rather than any developer-hosted cloud server.</p>
+
+    <h2>Option 1: Delete Account Directly In the Mobile App</h2>
+    <ol>
+      <li>Open <strong>Photank</strong> on your phone and ensure your companion desktop computer is reachable over Wi-Fi or USB.</li>
+      <li>Open <strong>Settings &rarr; Account &amp; Devices</strong>.</li>
+      <li>Tap <strong>Delete Account</strong> and confirm with your device biometric or passcode lock (or by typing your account email).</li>
+      <li>Your account, linked devices and share grants are removed. For safety, the phone never asks your computer to delete photos: your backed-up copies stay on the computer in an archived vault folder. Delete that folder on the computer if you want them gone.</li>
+      <li>If you signed in with Apple, you can also disconnect Photank from your Apple ID: open the iPhone <strong>Settings</strong> app &rarr; your name &rarr; <strong>Sign in with Apple</strong> &rarr; <strong>Photank</strong> &rarr; <strong>Stop Using Apple ID</strong>.</li>
+    </ol>
+
+    <h2>Option 2: Delete Account Directly on Your Desktop Computer (If You No Longer Have Your Phone)</h2>
+    <ol>
+      <li>Open the Photank Desktop dashboard on your companion Mac, Windows, or Linux PC.</li>
+      <li>Remove the user account entry in your Photank desktop settings / <code>config.json</code> (and <code>.resync-meta/accounts.json</code>) and delete the corresponding user folder in your configured Vault root directory.</li>
+    </ol>
+
+    <h2>What Data Is Deleted Immediately</h2>
+    <ul>
+      <li>Your account email address, display name, and pending device join requests.</li>
+      <li>All active device bindings and mTLS access permissions for every phone/tablet linked to that account.</li>
+      <li>All incoming and outgoing album and device-vault share grants.</li>
+      <li>Backed-up copies on your computer are kept in an archived vault folder until you delete it there. Originals in your phone's photo library are never deleted unless you remove them yourself.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>Need help deleting your data? Email <a href="mailto:support@photank.com">support@photank.com</a>.</p>
+  </main>
+</body>
+</html>

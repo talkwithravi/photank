@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Audit VULN-070: only this site's own script; no inline script, plugins or
+       foreign forms. (frame-ancestors needs an HTTP header from the host.) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <title>Photank — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f6f4ee; --surface: #ffffff; --border: rgba(16, 41, 42, 0.12); --text: #10292a; --muted: #4a5c5c; --accent: #125254; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #071516; --surface: #0e2021; --border: rgba(247, 243, 231, 0.12); --text: #f7f3e7; --muted: #9db2b0; --accent: #7fd1c4; }
+    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 760px; margin: 40px auto; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    h1, h2 { line-height: 1.3; }
+    a { color: var(--accent); }
+    ol, ul { padding-left: 20px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+  </style>
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <main>
+    <p><a href="index.html">&larr; Back to Photank</a> &middot; <a href="delete-account.html">Account &amp; Data Deletion</a></p>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Application: Photank (<code>com.photank.app</code>) &middot; Last updated: 15 December 2026</p>
+
+    <h2>Your photos stay at home</h2>
+    <p>By default, Photank copies photos and videos from your phone directly to your own computer over your home Wi-Fi or a USB cable. Your photos, videos, thumbnails, file names and photo metadata are never sent to us or to any cloud service unless you explicitly turn on the optional Encrypted Disaster Vault feature below. Your account profile and paired-device list are stored only on your own computer.</p>
+
+    <h2>The only things that leave your network</h2>
+    <h3>1. Signing in</h3>
+    <p>Photank asks you to sign in with <strong>Apple</strong> (on iPhone) or <strong>Google</strong>. The account is how your computer knows which phones are yours: it keeps each phone's backups in its own folder and gives a reinstalled or replaced phone its existing folder back. To sign you in, your phone talks to Apple or Google, as with any app, and your computer downloads their public signing keys to check the sign-in. Your email address, name and account ID are stored on your own computer, not with us. No photos or photo data are sent to Apple or Google.</p>
+    <p>If you use Sign in with Apple and choose to hide your email, Photank only sees Apple's private relay address.</p>
+
+    <h3>Sharing with people you choose</h3>
+    <p>If you share albums or folders, the email addresses of the people you share with, and what you shared with them, are stored on your computer, not with us. Someone who receives a share can hide everything a person shares on their own phone, or report it to us by email (see Contact below).</p>
+
+    <h3>2. Anonymous usage statistics (off unless you turn it on)</h3>
+    <p>To help us find bugs and improve Photank, you can turn on <strong>Settings &rarr; Help improve Photank</strong> on your phone. It is <strong>off by default</strong>, and nothing is sent unless you turn it on.</p>
+    <p><em>In the current version this setting is not available yet, so nothing is sent. This section describes what it will do once it is.</em></p>
+    <p>When it is on, your phone sends one small report per day containing only counts, such as:</p>
+    <ul>
+      <li>how many backups ran and how many succeeded;</li>
+      <li>how many files were backed up or failed;</li>
+      <li>the date of your last successful backup;</li>
+      <li>how fast backups were (Wi-Fi vs USB);</li>
+      <li>whether setup and pairing completed;</li>
+      <li>whether the app crashed;</li>
+      <li>short fixed codes describing what went wrong (for example <code>DESKTOP_UNREACHABLE</code> or <code>DISK_FULL</code>);</li>
+      <li>the app version and your phone's operating system and version.</li>
+    </ul>
+    <p>Each report carries a random ID so reports from the same phone can be counted together. The ID is not linked to your account, and a new one is created each time you turn the setting on.</p>
+
+    <table>
+      <tr><th>We never collect</th></tr>
+      <tr><td>Photos, videos, thumbnails, file names or folder paths</td></tr>
+      <tr><td>Photo metadata such as location, date taken or camera</td></tr>
+      <tr><td>Your name, email address, account ID or device name</td></tr>
+      <tr><td>Your IP address or Wi-Fi network name (we do not store IP addresses)</td></tr>
+      <tr><td>Error messages, logs or crash stack traces</td></tr>
+    </table>
+
+    <p>You can see the exact report before it is sent under <strong>Help improve Photank &rarr; See what's sent</strong>. Turning the setting off immediately deletes any reports that have not been sent yet. Reports are kept for up to 13 months and are used only to measure and improve Photank. They are never sold or shared for advertising. Photank contains no third-party analytics, advertising or crash-reporting software.</p>
+
+    <h3>3. Optional Encrypted Disaster Vault (off unless you turn it on)</h3>
+    <p>If you choose to configure <strong>Encrypted Disaster Vault</strong> in the desktop dashboard (off by default), your computer encrypts each photo locally into an opaque zero-knowledge <code>.rdv</code> blob (PBKDF2 + HKDF + AES-256-GCM; keyed-HMAC object IDs with no plaintext filenames or metadata) before uploading it only to the S3-compatible bucket or Google Drive account (<code>drive.file</code> scope) that you own and configure. Encryption passphrases and S3 secrets are stored in your computer's OS keychain, and nothing is ever sent to Photank servers.</p>
+
+    <h2>App store crash reports</h2>
+    <p>If you have allowed it in your phone's settings, Google Play or Apple may share anonymous crash and performance reports with us through their developer consoles. That is controlled by your phone's operating system, not by Photank.</p>
+
+    <h2>Deleting your data</h2>
+    <p>Everything Photank stores about you is on your own computer. See <a href="delete-account.html">Account &amp; Data Deletion</a>. To stop usage statistics, turn off <strong>Help improve Photank</strong>; unsent reports are deleted at once. Because reports cannot be linked to you, reports already received cannot be found per person and simply expire after 13 months.</p>
+
+    <h2>Contact</h2>
+    <p>Questions, or to report content someone shared with you: <a href="mailto:support@photank.com">support@photank.com</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If we ever change what is collected, we will update this page and ask again before sending anything new.</p>
+  </main>
+</body>
+</html>
