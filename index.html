@@ -17,9 +17,10 @@
   <meta property="og:description" content="Every photo and video on your phone, saved in full quality to your own computer.">
   <meta property="og:image" content="https://photank.com/social.png">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Empty until a release is published. Then, for example:
-       https://github.com/talkwithravi/photank/releases/latest/download -->
-  <meta name="photank-release-base" content="">
+  <!-- Address of the published files; empty means nothing can be downloaded yet.
+       photank-available lists what is there: mac, windows, linux, android. -->
+  <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/android-test-1">
+  <meta name="photank-available" content="android">
   <link rel="stylesheet" href="site.css">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -41,20 +42,14 @@
         <p class="lead">Photank backs up every photo and video from your phone to your computer at home. Full quality, and no cloud.</p>
 
         <div class="get" id="install">
-          <div id="soon">
-            <p><strong>Coming soon</strong></p>
-            <p>Photank is in private testing on iPhone, Android and Mac. You will be able to download it here.</p>
-          </div>
           <div id="released" hidden>
             <a class="btn" id="download" href="#install">Download</a>
             <p id="download-note"></p>
-            <p class="others">Also for
-              <a data-download="mac" href="#install">Mac</a>,
-              <a data-download="windows" href="#install">Windows</a>,
-              <a data-download="linux" href="#install">Linux</a> and
-              <a data-download="android" href="#install">Android</a>.
-              <a data-download="checksums" href="#install">Checksums</a>
-            </p>
+            <p class="others"><span id="others"></span> <a id="checksums" href="#install">Checksum</a></p>
+          </div>
+          <div id="soon">
+            <p><strong>Coming soon</strong></p>
+            <p>Photank for Mac and iPhone is in private testing. You will be able to download it here.</p>
           </div>
         </div>
       </div>
