@@ -113,3 +113,14 @@
   });
   for (const c of chips) c.addEventListener('click', () => { show = c.dataset.show; draw(); });
 })();
+
+// The demo: one large button to start it, then the browser's own controls.
+(() => {
+  const video = document.getElementById('demo-video');
+  const play = document.getElementById('demo-play');
+  play.hidden = false;
+  video.controls = false;
+  play.addEventListener('click', () => { video.controls = true; video.play(); video.focus(); });
+  video.addEventListener('play', () => { play.hidden = true; });
+  video.addEventListener('ended', () => { play.hidden = false; });
+})();

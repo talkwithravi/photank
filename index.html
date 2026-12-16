@@ -21,7 +21,7 @@
        photank-available lists what is there: mac, windows, linux, android. -->
   <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-2">
   <meta name="photank-available" content="mac,windows,linux,android">
-  <link rel="stylesheet" href="site.css?v=d10403a253">
+  <link rel="stylesheet" href="site.css?v=5c98cc1b42">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=0528a47e57">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=08f16f27e1">
 </head>
@@ -59,6 +59,7 @@
           <a class="btn" id="hero-download" href="#install">Get Photank</a>
           <a class="btn quiet" href="#install">All downloads</a>
         </p>
+        <p class="watch"><a href="#demo">Watch the 30-second demo</a></p>
         <p class="meta" id="hero-note">For Mac, Windows, Linux and Android. iPhone is coming soon.</p>
       </div>
 
@@ -93,6 +94,15 @@
         <path d="m351 260 7 7 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
+
+    <section class="band dark" id="demo"><div class="wrap">
+      <h2 class="center">See how it works in 30 seconds</h2>
+      <figure class="video">
+        <video id="demo-video" src="demo.mp4?v=cad32c282c" poster="demo.jpg?v=19a14b51ac" width="1280" height="720" controls muted playsinline preload="none" aria-describedby="demo-text"></video>
+        <button type="button" id="demo-play" aria-label="Play the demo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <figcaption id="demo-text">An illustrated example with no sound: install Photank on a computer and two phones, check that the codes match, let the photos back up over home Wi&#8209;Fi, then share Mum's photos with Dad.</figcaption>
+      </figure>
+    </div></section>
 
     <section class="band surface" id="devices"><div class="wrap feature">
       <div>
@@ -331,6 +341,6 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
     <a href="delete-account.html">Delete account</a>
     <a href="mailto:support@photank.com">support@photank.com</a>
   </div></footer>
-  <script src="site.js?v=fca57dc5cf"></script>
+  <script src="site.js?v=fdf7ff8c92"></script>
 </body>
 </html>

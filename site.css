@@ -88,6 +88,18 @@ nav a:not(.btn):hover { color: var(--accent); }
 .flow { animation: flow 1.2s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -13; } }
 
+.hero .watch { margin: 0 0 0.9rem; font-weight: 600; }
+
+/* Demo */
+.band.dark { background: #24102c; color: #fff; }
+.video { position: relative; max-width: 960px; margin: 2rem auto 0; }
+.video video { display: block; width: 100%; height: auto; border-radius: clamp(14px, 2.5vw, 24px); background: #380454; }
+.video button { position: absolute; left: 50%; top: 0; translate: -50% -50%; margin-top: 28.125%; width: clamp(3.75rem, 11vw, 5.25rem); aspect-ratio: 1; padding: clamp(0.85rem, 2.5vw, 1.2rem); border: 0; border-radius: 50%; background: #fff; color: #8f2a5b; cursor: pointer; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4); }
+.video button:hover { background: #f7cae0; }
+.video button svg { display: block; fill: currentColor; }
+.video figcaption { max-width: 44rem; margin: 1.1rem auto 0; text-align: center; font-size: 0.95rem; color: #d9c6d6; }
+.dark :focus-visible { outline-color: #fff; }
+
 /* Features */
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 .pic { display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; }
