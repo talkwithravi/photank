@@ -38,43 +38,28 @@
     <symbol id="p-food" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#b9d8d3"/><circle cx="30" cy="31" r="20" fill="#fff"/><circle cx="30" cy="31" r="14" fill="#f4a259"/><circle cx="25" cy="27" r="3.500" fill="#c8443b"/><circle cx="35" cy="30" r="3.500" fill="#c8443b"/><circle cx="28" cy="37" r="3.500" fill="#c8443b"/><path d="m33 22 5 2M22 34l3 3" stroke="#4c9366" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="p-balloon" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#9fd0ee"/><ellipse cx="14" cy="46" rx="10" ry="4" fill="#fff"/><ellipse cx="47" cy="14" rx="9" ry="4" fill="#fff"/><path d="M30 8a15 15 0 0 1 15 15c0 8-8 12-10 17H25c-2-5-10-9-10-17A15 15 0 0 1 30 8z" fill="#e2574c"/><path d="M30 8c-6 4-7 24-3 32h6c4-8 3-28-3-32z" fill="#ffcf6b"/><rect x="26" y="43" width="8" height="7" rx="1.500" fill="#7a3b24"/></symbol>
   </svg>
-  <header class="wrap site-header">
+  <header class="site-header"><div class="wrap">
     <a class="brand" href="./"><img src="icon-128.png" alt="" width="36" height="36">Photank</a>
     <nav aria-label="Main">
       <a href="#devices">Features</a>
       <a href="#setup">Set up</a>
       <a href="#questions">Questions</a>
       <a href="privacy.html">Privacy</a>
+      <a class="btn small" href="#install">Get Photank</a>
     </nav>
-  </header>
+  </div></header>
 
   <main>
     <div class="wrap hero">
       <div>
-        <h1>Every phone. Every photo. One home.</h1>
+        <h1><span>Every phone.</span> <span>Every photo.</span> <span>One home.</span></h1>
         <p class="lead">Photank backs up your whole family's phones to your own computer. See photos from all your devices together, in full quality, with no cloud.</p>
 
-        <div class="get" id="install">
-          <div id="released" hidden>
-            <div id="for-computer">
-              <h2>For your computer</h2>
-              <a class="btn" id="download" href="#install">Download</a>
-              <p id="download-note"></p>
-              <p class="others" id="others">Also for:</p>
-            </div>
-            <div id="for-phone">
-              <h2>For your phone</h2>
-              <a class="btn" id="download-phone" href="#install">Download for Android</a>
-              <p id="phone-note"></p>
-              <p class="others">iPhone: coming soon.</p>
-            </div>
-            <p class="others"><a id="checksums" href="#install">Checksums</a></p>
-          </div>
-          <div id="soon">
-            <p><strong>Coming soon</strong></p>
-            <p>Photank is in private testing. You will be able to download it here.</p>
-          </div>
-        </div>
+        <p class="actions">
+          <a class="btn" id="hero-download" href="#install">Get Photank</a>
+          <a class="btn quiet" href="#install">All downloads</a>
+        </p>
+        <p class="meta" id="hero-note">For Mac, Windows, Linux and Android. iPhone is coming soon.</p>
       </div>
 
       <svg class="hero-art" viewBox="0 0 480 450" role="img" aria-label="Three family phones sending their photos to one computer">
@@ -109,7 +94,7 @@
       </svg>
     </div>
 
-    <section class="wrap feature" id="devices">
+    <section class="band surface" id="devices"><div class="wrap feature">
       <div>
         <h2>All your devices, one library</h2>
         <p>Use more than one phone, or still have photos on an old one? Back them all up with the same account. Then open Photank on any of them and see everything together.</p>
@@ -139,9 +124,9 @@
         </ul>
         <p class="meta" id="gallery-count" aria-live="polite">Try it: choose a device.</p>
       </div>
-    </section>
+    </div></section>
 
-    <section class="wrap feature flip" id="family">
+    <section class="band" id="family"><div class="wrap feature flip">
       <div>
         <h2>The whole family, one place</h2>
         <p>Every phone at home backs up to the same computer. Open Photank there to see everyone's photos. Each person has their own folder, so nothing gets mixed up.</p>
@@ -160,29 +145,54 @@
         </ul>
         <p class="meta">One computer, a folder for each person.</p>
       </div>
-    </section>
+    </div></section>
 
-    <section class="wrap" id="why">
-      <h2>Made to keep photos safe</h2>
+    <section class="band soft" id="why"><div class="wrap">
+      <h2 class="center">Made to keep photos safe</h2>
       <ul class="reasons">
-        <li><h3>Full quality</h3><p>Photos, Live Photos and 4K videos are saved exactly as they are on your phone. Nothing is shrunk.</p></li>
-        <li><h3>No cloud needed</h3><p>Photos go straight to your computer over your home Wi&#8209;Fi. There is no storage plan to pay for.</p></li>
-        <li><h3>Normal folders</h3><p>Your photos are ordinary files in a folder you choose, even on an external drive. They are still yours if you stop using Photank.</p></li>
-        <li><h3>Carries on by itself</h3><p>If the Wi&#8209;Fi drops or you leave home, the backup continues from the same place next time.</p></li>
-        <li><h3>Free up space safely</h3><p>Photank removes a photo from your phone only when you ask, and only after checking that your computer has an identical copy.</p></li>
-        <li><h3>Undo a delete</h3><p>Photos you delete in Photank go to Recently Deleted first, so you can bring them back.</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m4 18 5.500-5 3.500 3 3-2.500 4.500 4"/></svg><div><h3>Full quality</h3><p>Photos, Live Photos and 4K videos are saved exactly as they are on your phone. Nothing is shrunk.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5.500 9.500V20h13V9.500"/><path d="M9 14.500a4.200 4.200 0 0 1 6 0M12 17.200v.1"/></svg><div><h3>No cloud needed</h3><p>Photos go straight to your computer over your home Wi&#8209;Fi. There is no storage plan to pay for.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><div><h3>Normal folders</h3><p>Your photos are ordinary files in a folder you choose, even on an external drive. They are still yours if you stop using Photank.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 3.500v4h-4"/></svg><div><h3>Carries on by itself</h3><p>If the Wi&#8209;Fi drops or you leave home, the backup continues from the same place next time.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.500c0 4.300 3 7.700 7 9.500 4-1.800 7-5.200 7-9.500V6z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg><div><h3>Free up space safely</h3><p>Photank removes a photo from your phone only when you ask, and only after checking that your computer has an identical copy.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4"/><path d="M4 9h10a5.500 5.500 0 0 1 0 11h-3"/></svg><div><h3>Undo a delete</h3><p>Photos you delete in Photank go to Recently Deleted first, so you can bring them back.</p></div></li>
       </ul>
-    </section>
+    </div></section>
 
-    <section class="wrap" id="setup">
-      <h2>Set it up</h2>
-      <p class="notice"><strong>This is a test version.</strong> Keep your current photo backup running while you try it, and do not use Free up space on photos you have nowhere else.</p>
+    <section class="band glow" id="install"><div class="wrap">
+      <h2 class="center">Get Photank</h2>
+      <p class="center lead">You need it on your computer and on each phone. This is a test version.</p>
+      <div id="released" hidden><div class="downloads">
+        <div class="card" id="for-computer">
+          <h3>1. On your computer</h3>
+          <p class="buttons" id="computers"></p>
+          <p class="meta" id="download-note"></p>
+        </div>
+        <div class="card" id="for-phone">
+          <h3>2. On your phone</h3>
+          <p class="buttons"><a class="btn" id="download-phone" href="#install">Android</a> <span class="btn soon">iPhone: coming soon</span></p>
+          <p class="meta" id="phone-note"></p>
+        </div>
+      </div></div>
+      <div class="card" id="soon">
+        <h3>Coming soon</h3>
+        <p>Photank is in private testing. You will be able to download it here.</p>
+      </div>
+      <p class="center fine"><a href="#setup">How to set it up</a> <a id="checksums" href="#install" hidden>File checksums</a></p>
+    </div></section>
+
+    <section class="band surface" id="setup"><div class="wrap split">
+      <div class="side">
+        <h2>Set it up</h2>
+        <p>Install it on both, connect them once, and backups take care of themselves.</p>
+        <p class="notice"><strong>This is a test version.</strong> Keep your current photo backup running while you try it, and do not use Free up space on photos you have nowhere else.</p>
+      </div>
       <ol class="steps setup">
         <li>
           <h3>Install it on your computer</h3>
           <p>Download it above, then open the steps for your computer. When Photank opens, choose <strong>Continue with Google</strong>.</p>
           <details>
-            <summary>Mac</summary>
+            <summary>Steps for Mac</summary>
             <ol>
               <li>Open <code>Photank-Mac.pkg</code>.</li>
               <li>If your Mac says it cannot check the file, choose <strong>Done</strong>. Open System Settings, then Privacy &amp; Security, and choose <strong>Open Anyway</strong>.</li>
@@ -190,7 +200,7 @@
             </ol>
           </details>
           <details>
-            <summary>Windows</summary>
+            <summary>Steps for Windows</summary>
             <p>We have not tried this version on a Windows PC yet, so you may run into problems.</p>
             <ol>
               <li>Right-click the downloaded file and choose <strong>Extract All</strong>.</li>
@@ -200,7 +210,7 @@
             </ol>
           </details>
           <details>
-            <summary>Linux</summary>
+            <summary>Steps for Linux</summary>
             <p>For 64-bit Intel and AMD computers. Open a terminal and run these two lines:</p>
             <pre><code>mkdir -p ~/photank &amp;&amp; tar -xzf ~/Downloads/photank-linux-amd64.tar.gz -C ~/photank
 bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
@@ -226,10 +236,14 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
           <p>It starts by itself and can take hours if you have many photos. Plug both in and keep your computer awake. If it stops, it carries on from the same place next time.</p>
         </li>
       </ol>
-    </section>
+    </div></section>
 
-    <section class="wrap" id="questions">
-      <h2>Questions</h2>
+    <section class="band" id="questions"><div class="wrap split">
+      <div class="side">
+        <h2>Questions</h2>
+        <p>Straight answers about privacy, family and what Photank does.</p>
+      </div>
+      <div>
       <details>
         <summary>Is it really private?</summary>
         <p>Yes. Your photos go straight from your phone to your computer over an encrypted connection. There are no Photank servers, no ads and no third-party tracking.</p>
@@ -267,15 +281,16 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
         <summary>How do I delete my account?</summary>
         <p>In the app, open Settings, then Account &amp; Devices, then Delete Account. <a href="delete-account.html">See all the steps</a>.</p>
       </details>
-    </section>
+      </div>
+    </div></section>
   </main>
 
-  <footer class="wrap site-footer">
+  <footer class="site-footer"><div class="wrap">
     <span>Photank</span>
     <a href="privacy.html">Privacy</a>
     <a href="delete-account.html">Delete account</a>
     <a href="mailto:support@photank.com">support@photank.com</a>
-  </footer>
+  </div></footer>
   <script src="site.js"></script>
 </body>
 </html>
