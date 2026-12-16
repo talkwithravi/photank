@@ -6,22 +6,22 @@
     mac: {
       label: 'Download for Mac',
       href: 'releases/latest/Photank-Mac.pkg',
-      note: 'Open the file and follow the steps. Works on all Macs with macOS 12 or later.'
+      note: 'Test version. For macOS 12 or later. Your Mac will ask you to confirm it; see the steps below.'
     },
     windows: {
-      label: 'Download for Windows (beta)',
+      label: 'Download for Windows',
       href: 'releases/latest/photank-windows-amd64.zip',
-      note: 'Unzip it and run Install-Photank.bat. If Windows asks, allow access on private networks.'
+      note: 'Test version. For Windows 10 and 11. Not tried on a Windows PC yet; see the steps below.'
     },
     linux: {
-      label: 'Download for Linux (beta)',
+      label: 'Download for Linux',
       href: 'releases/latest/photank-linux-amd64.tar.gz',
-      note: 'Extract it and run ./install.sh --bundle-dir .'
+      note: 'Test version. For 64-bit Intel and AMD computers. See the steps below.'
     },
     android: {
-      label: 'Download for Android (test version)',
+      label: 'Download for Android',
       href: 'releases/latest/Photank.apk',
-      note: 'For invited testers. It needs Photank on your computer too, and that is not public yet. Android will ask you to allow installs from your browser.'
+      note: 'Test version. Install Photank on your computer first. Android will ask you to allow installs from your browser.'
     }
   };
 
@@ -34,19 +34,46 @@
 
   const url = key => DOWNLOADS[key].href.replace('releases/latest', base);
   const agent = `${navigator.userAgentData?.platform || navigator.platform || ''} ${navigator.userAgent}`.toLowerCase();
-  const own = /android/.test(agent) ? 'android' : /win/.test(agent) ? 'windows' : /linux/.test(agent) ? 'linux' : 'mac';
-  const first = available.includes(own) ? own : available[0];
+  const onAndroid = /android/.test(agent);
+  const show = (key, button, note) => {
+    button.textContent = DOWNLOADS[key].label;
+    button.href = url(key);
+    document.getElementById(note).textContent = DOWNLOADS[key].note;
+  };
 
-  const button = document.getElementById('download');
-  button.textContent = DOWNLOADS[first].label;
-  button.href = url(first);
-  document.getElementById('download-note').textContent = DOWNLOADS[first].note;
+  // The phone app and the computer app are both needed, so each has its own button.
+  const computer = document.getElementById('for-computer');
+  const phone = document.getElementById('for-phone');
+  const computers = available.filter(key => key !== 'android');
+  const own = /win/.test(agent) ? 'windows' : /linux/.test(agent) && !onAndroid ? 'linux' : 'mac';
+  const first = computers.includes(own) ? own : computers[0];
+  computer.hidden = !first;
+  phone.hidden = !available.includes('android');
+  if (first) show(first, document.getElementById('download'), 'download-note');
+  if (!phone.hidden) show('android', document.getElementById('download-phone'), 'phone-note');
   const others = document.getElementById('others');
-  for (const key of available.filter(k => k !== first)) {
-    const link = Object.assign(document.createElement('a'), { href: url(key), textContent: DOWNLOADS[key].label });
-    others.append(link, ' ');
+  for (const key of computers.filter(k => k !== first)) {
+    others.append(Object.assign(document.createElement('a'), { href: url(key), textContent: DOWNLOADS[key].label.replace('Download for ', '') }));
   }
+  others.hidden = computers.length < 2;
+  if (onAndroid) computer.before(phone);
   document.getElementById('checksums').href = `${base}/SHA256SUMS`;
-  document.getElementById('soon').hidden = available.includes('mac');
+  document.getElementById('soon').hidden = true;
   document.getElementById('released').hidden = false;
+})();
+
+// The sample gallery: show one device's pictures, or all of them.
+(() => {
+  const pictures = [...document.querySelectorAll('#gallery li')];
+  const chips = [...document.querySelectorAll('.chips button')];
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      const gallery = document.getElementById('gallery');
+      if (pictures.every(li => !li.hidden)) gallery.style.minHeight = `${gallery.offsetHeight}px`; // the page must not jump
+      for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+      for (const li of pictures) li.hidden = chip.dataset.show !== 'all' && li.dataset.device !== chip.dataset.show;
+      const shown = pictures.filter(li => !li.hidden).length;
+      document.getElementById('gallery-count').textContent = `${chip.textContent}: ${shown} photos`;
+    });
+  }
 })();

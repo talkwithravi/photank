@@ -8,28 +8,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
-  <title>Photank: back up your phone photos to your own computer</title>
-  <meta name="description" content="Photank backs up every photo and video from your iPhone or Android phone to your own computer at home. Full quality, no cloud.">
+  <title>Photank: all your family's photos on your own computer</title>
+  <meta name="description" content="Photank backs up every phone in the family to your own computer at home. See photos from all your devices in one place. Full quality, no cloud.">
   <link rel="canonical" href="https://photank.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://photank.com/">
   <meta property="og:title" content="Photank: private photo backup">
-  <meta property="og:description" content="Every photo and video on your phone, saved in full quality to your own computer.">
+  <meta property="og:description" content="Every phone in the family, backed up in full quality to your own computer.">
   <meta property="og:image" content="https://photank.com/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <!-- Address of the published files; empty means nothing can be downloaded yet.
        photank-available lists what is there: mac, windows, linux, android. -->
-  <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/android-test-1">
-  <meta name="photank-available" content="android">
+  <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-2">
+  <meta name="photank-available" content="mac,windows,linux,android">
   <link rel="stylesheet" href="site.css">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+  <!-- Drawn pictures, so the page needs no one's real photos. -->
+  <svg class="symbols" aria-hidden="true" focusable="false">
+    <symbol id="p-beach" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#ffd9a0"/><circle cx="43" cy="17" r="8" fill="#fff3c9"/><rect y="30" width="60" height="16" fill="#3f9db3"/><path d="M0 46q15-6 30 0t30 0v14H0z" fill="#f3c88b"/><path d="M14 52V34" stroke="#7a3b24" stroke-width="2"/><path d="M4 36a10 8 0 0 1 20 0z" fill="#e2574c"/></symbol>
+    <symbol id="p-hills" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#bfe0f2"/><path d="M0 44 17 18l13 18 9-11 21 25v10H0z" fill="#5d7fa3"/><path d="m17 18 6 8-5 2-6-2z" fill="#fff"/><path d="M0 48q20-10 60 2v10H0z" fill="#4c9366"/></symbol>
+    <symbol id="p-cake" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#f7c6d4"/><rect x="13" y="32" width="34" height="18" rx="3" fill="#fff"/><path d="M13 38q4 6 8.500 0t8.500 0 8.500 0 8.500 0v-3a3 3 0 0 0-3-3H16a3 3 0 0 0-3 3z" fill="#c2406f"/><path d="M22 32v-9M30 32v-9M38 32v-9" stroke="#8f2a5b" stroke-width="2.500"/><g fill="#ffb347"><circle cx="22" cy="20" r="2.500"/><circle cx="30" cy="20" r="2.500"/><circle cx="38" cy="20" r="2.500"/></g></symbol>
+    <symbol id="p-dog" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#cfe8cf"/><path d="M0 46h60v14H0z" fill="#7fb77e"/><circle cx="30" cy="31" r="13" fill="#c98a4b"/><path d="M18 22q-7 2-5 15 6 0 8-8zM42 22q7 2 5 15-6 0-8-8z" fill="#8a5629"/><circle cx="25" cy="29" r="1.800" fill="#2b1026"/><circle cx="35" cy="29" r="1.800" fill="#2b1026"/><ellipse cx="30" cy="35" rx="3" ry="2.200" fill="#2b1026"/></symbol>
+    <symbol id="p-night" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#1f2757"/><circle cx="45" cy="14" r="6" fill="#ffe9b0"/><path d="M4 60V34h11v26zM18 60V24h12v36zM33 60V38h10v22zM46 60V28h11v32z" fill="#39437f"/><path d="M8 39h3M8 46h3M22 30h4M22 38h4M22 46h4M36 44h4M50 34h4M50 42h4" stroke="#ffcf6b" stroke-width="2.500"/></symbol>
+    <symbol id="p-flower" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#e4d7f5"/><path d="M30 34v26" stroke="#4c9366" stroke-width="3"/><g fill="#e2574c"><circle cx="30" cy="17" r="7"/><circle cx="20" cy="24" r="7"/><circle cx="24" cy="35" r="7"/><circle cx="36" cy="35" r="7"/><circle cx="40" cy="24" r="7"/></g><circle cx="30" cy="27" r="6" fill="#ffcf6b"/></symbol>
+    <symbol id="p-sunset" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#f0735a"/><rect width="60" height="22" fill="#7a2f66"/><rect y="20" width="60" height="10" fill="#b5446a"/><circle cx="30" cy="38" r="11" fill="#ffd27a"/><rect y="40" width="60" height="20" fill="#43205c"/><path d="M22 45h16M25 50h10" stroke="#ffd27a" stroke-width="2"/></symbol>
+    <symbol id="p-food" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#b9d8d3"/><circle cx="30" cy="31" r="20" fill="#fff"/><circle cx="30" cy="31" r="14" fill="#f4a259"/><circle cx="25" cy="27" r="3.500" fill="#c8443b"/><circle cx="35" cy="30" r="3.500" fill="#c8443b"/><circle cx="28" cy="37" r="3.500" fill="#c8443b"/><path d="m33 22 5 2M22 34l3 3" stroke="#4c9366" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="p-balloon" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#9fd0ee"/><ellipse cx="14" cy="46" rx="10" ry="4" fill="#fff"/><ellipse cx="47" cy="14" rx="9" ry="4" fill="#fff"/><path d="M30 8a15 15 0 0 1 15 15c0 8-8 12-10 17H25c-2-5-10-9-10-17A15 15 0 0 1 30 8z" fill="#e2574c"/><path d="M30 8c-6 4-7 24-3 32h6c4-8 3-28-3-32z" fill="#ffcf6b"/><rect x="26" y="43" width="8" height="7" rx="1.500" fill="#7a3b24"/></symbol>
+  </svg>
   <header class="wrap site-header">
     <a class="brand" href="./"><img src="icon-128.png" alt="" width="36" height="36">Photank</a>
     <nav aria-label="Main">
-      <a href="#how">How it works</a>
+      <a href="#devices">Features</a>
+      <a href="#setup">Set up</a>
       <a href="#questions">Questions</a>
       <a href="privacy.html">Privacy</a>
     </nav>
@@ -38,76 +51,181 @@
   <main>
     <div class="wrap hero">
       <div>
-        <h1>Your photos, safe on your own computer.</h1>
-        <p class="lead">Photank backs up every photo and video from your phone to your computer at home. Full quality, and no cloud.</p>
+        <h1>Every phone. Every photo. One home.</h1>
+        <p class="lead">Photank backs up your whole family's phones to your own computer. See photos from all your devices together, in full quality, with no cloud.</p>
 
         <div class="get" id="install">
           <div id="released" hidden>
-            <a class="btn" id="download" href="#install">Download</a>
-            <p id="download-note"></p>
-            <p class="others"><span id="others"></span> <a id="checksums" href="#install">Checksum</a></p>
+            <div id="for-computer">
+              <h2>For your computer</h2>
+              <a class="btn" id="download" href="#install">Download</a>
+              <p id="download-note"></p>
+              <p class="others" id="others">Also for:</p>
+            </div>
+            <div id="for-phone">
+              <h2>For your phone</h2>
+              <a class="btn" id="download-phone" href="#install">Download for Android</a>
+              <p id="phone-note"></p>
+              <p class="others">iPhone: coming soon.</p>
+            </div>
+            <p class="others"><a id="checksums" href="#install">Checksums</a></p>
           </div>
           <div id="soon">
             <p><strong>Coming soon</strong></p>
-            <p>Photank for Mac and iPhone is in private testing. You will be able to download it here.</p>
+            <p>Photank is in private testing. You will be able to download it here.</p>
           </div>
         </div>
       </div>
 
-      <svg class="hero-art" viewBox="0 0 480 400" role="img" aria-label="Photos moving from a phone to a computer">
+      <svg class="hero-art" viewBox="0 0 480 450" role="img" aria-label="Three family phones sending their photos to one computer">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#ff7555"/><stop offset="0.5" stop-color="#a23a61"/><stop offset="1" stop-color="#380454"/>
           </linearGradient>
-          <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d6bb8"/><stop offset="1" stop-color="#ffa069"/></linearGradient>
-          <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ccbe8"/><stop offset="1" stop-color="#3f8f5f"/></linearGradient>
-          <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23356e"/><stop offset="1" stop-color="#f2a65a"/></linearGradient>
         </defs>
-        <rect width="480" height="400" fill="url(#g)"/>
-        <!-- phone -->
-        <rect x="52" y="84" width="122" height="232" rx="22" fill="#fff"/>
-        <rect x="62" y="96" width="102" height="208" rx="13" fill="#f5eef0"/>
-        <g>
-          <rect x="70" y="106" width="41" height="41" rx="7" fill="url(#a)"/><rect x="115" y="106" width="41" height="41" rx="7" fill="url(#b)"/>
-          <rect x="70" y="151" width="41" height="41" rx="7" fill="url(#c)"/><rect x="115" y="151" width="41" height="41" rx="7" fill="url(#a)"/>
-          <rect x="70" y="196" width="41" height="41" rx="7" fill="url(#b)"/><rect x="115" y="196" width="41" height="41" rx="7" fill="url(#c)"/>
-          <rect x="70" y="248" width="86" height="28" rx="9" fill="#8f2a5b"/>
-          <text x="113" y="266.500" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Back up</text>
+        <rect width="480" height="450" fill="url(#g)"/>
+        <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12">
+          <path class="flow" d="M88 192c0 34 70 30 106 62"/><path class="flow" d="M240 174v72"/><path class="flow" d="M392 192c0 34-70 30-106 62"/>
         </g>
-        <!-- on the way -->
-        <path d="M184 200h32" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>
-        <path d="m216 190 11 10-11 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- computer -->
-        <rect x="240" y="122" width="196" height="136" rx="13" fill="#fff"/>
-        <rect x="249" y="131" width="178" height="118" rx="7" fill="#f5eef0"/>
-        <path d="M222 264h232l-9 13a9 9 0 0 1-7 4H238a9 9 0 0 1-7-4z" fill="#fff"/>
-        <text x="260" y="152" fill="#2b1026" font-size="12.500" font-weight="700">Photos</text>
-        <rect x="260" y="162" width="36" height="36" rx="6" fill="url(#a)"/><rect x="300" y="162" width="36" height="36" rx="6" fill="url(#b)"/>
-        <rect x="340" y="162" width="36" height="36" rx="6" fill="url(#c)"/><rect x="380" y="162" width="36" height="36" rx="6" fill="url(#a)"/>
-        <rect x="260" y="202" width="36" height="36" rx="6" fill="url(#b)"/><rect x="300" y="202" width="36" height="36" rx="6" fill="url(#c)"/>
-        <rect x="340" y="202" width="36" height="36" rx="6" fill="url(#a)"/>
-        <circle cx="428" cy="126" r="19" fill="#23875f" stroke="#fff" stroke-width="4"/>
-        <path d="m420 126 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(40 36)"><rect width="96" height="150" rx="17" fill="#fff"/><rect x="7" y="8" width="82" height="134" rx="11" fill="#f5eef0"/><svg x="13" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-beach" width="33" height="33"/></svg><svg x="49" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-cake" width="33" height="33"/></svg><svg x="13" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-dog" width="33" height="33"/></svg><svg x="49" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-flower" width="33" height="33"/></svg><svg x="13" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-hills" width="33" height="33"/></svg><svg x="49" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-food" width="33" height="33"/></svg><text x="48" y="24" text-anchor="middle" fill="#2b1026" font-size="11" font-weight="700">Mum</text></g>
+        <g transform="translate(192 20)"><rect width="96" height="150" rx="17" fill="#fff"/><rect x="7" y="8" width="82" height="134" rx="11" fill="#f5eef0"/><svg x="13" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-night" width="33" height="33"/></svg><svg x="49" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-hills" width="33" height="33"/></svg><svg x="13" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-sunset" width="33" height="33"/></svg><svg x="49" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-balloon" width="33" height="33"/></svg><svg x="13" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-dog" width="33" height="33"/></svg><svg x="49" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-beach" width="33" height="33"/></svg><text x="48" y="24" text-anchor="middle" fill="#2b1026" font-size="11" font-weight="700">Dad</text></g>
+        <g transform="translate(344 36)"><rect width="96" height="150" rx="17" fill="#fff"/><rect x="7" y="8" width="82" height="134" rx="11" fill="#f5eef0"/><svg x="13" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-balloon" width="33" height="33"/></svg><svg x="49" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-food" width="33" height="33"/></svg><svg x="13" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-cake" width="33" height="33"/></svg><svg x="49" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-sunset" width="33" height="33"/></svg><svg x="13" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-flower" width="33" height="33"/></svg><svg x="49" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-night" width="33" height="33"/></svg><text x="48" y="24" text-anchor="middle" fill="#2b1026" font-size="11" font-weight="700">Maya</text></g>
+        <rect x="112" y="256" width="256" height="146" rx="14" fill="#fff"/>
+        <rect x="121" y="265" width="238" height="128" rx="8" fill="#f5eef0"/>
+        <path d="M90 408h300l-10 14a9 9 0 0 1-7 4H107a9 9 0 0 1-7-4z" fill="#fff"/>
+        <text x="133" y="285" fill="#2b1026" font-size="13" font-weight="700">Everyone's photos</text>
+        <svg x="133.0" y="295" width="39" height="39"><use href="#p-beach" width="39" height="39"/></svg>
+        <svg x="176.5" y="295" width="39" height="39"><use href="#p-cake" width="39" height="39"/></svg>
+        <svg x="220.0" y="295" width="39" height="39"><use href="#p-dog" width="39" height="39"/></svg>
+        <svg x="263.5" y="295" width="39" height="39"><use href="#p-hills" width="39" height="39"/></svg>
+        <svg x="307.0" y="295" width="39" height="39"><use href="#p-night" width="39" height="39"/></svg>
+        <svg x="133.0" y="340" width="39" height="39"><use href="#p-flower" width="39" height="39"/></svg>
+        <svg x="176.5" y="340" width="39" height="39"><use href="#p-sunset" width="39" height="39"/></svg>
+        <svg x="220.0" y="340" width="39" height="39"><use href="#p-balloon" width="39" height="39"/></svg>
+        <svg x="263.5" y="340" width="39" height="39"><use href="#p-food" width="39" height="39"/></svg>
+        <svg x="307.0" y="340" width="39" height="39"><use href="#p-hills" width="39" height="39"/></svg>
+        <circle cx="360" cy="260" r="20" fill="#23875f" stroke="#fff" stroke-width="4"/>
+        <path d="m351 260 7 7 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
 
-    <section class="wrap" id="how">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><h3>Install it twice</h3><p>Once on your computer and once on your phone.</p></li>
-        <li><h3>Connect them</h3><p>Your phone finds your computer on your home Wi&#8209;Fi. Check that both show the same code, then sign in.</p></li>
-        <li><h3>That's it</h3><p>New photos and videos are saved to your computer over your home Wi&#8209;Fi.</p></li>
-      </ol>
+    <section class="wrap feature" id="devices">
+      <div>
+        <h2>All your devices, one library</h2>
+        <p>Use more than one phone, or still have photos on an old one? Back them all up with the same account. Then open Photank on any of them and see everything together.</p>
+        <ul class="ticks">
+          <li>See all devices at once, or pick just one</li>
+          <li>Save a photo from one phone to another</li>
+          <li>Get a new phone and your old photos are still there</li>
+        </ul>
+      </div>
+      <div class="demo">
+        <div class="chips" role="group" aria-label="Choose a device">
+          <button type="button" data-show="all" aria-pressed="true">All devices</button>
+          <button type="button" data-show="phone" aria-pressed="false">This phone</button>
+          <button type="button" data-show="old" aria-pressed="false">Old phone</button>
+          <button type="button" data-show="work" aria-pressed="false">Work phone</button>
+        </div>
+        <ul class="gallery" id="gallery">
+            <li data-device="phone"><svg class="pic" aria-hidden="true"><use href="#p-beach"/></svg><span>This phone</span></li>
+            <li data-device="old"><svg class="pic" aria-hidden="true"><use href="#p-hills"/></svg><span>Old phone</span></li>
+            <li data-device="work"><svg class="pic" aria-hidden="true"><use href="#p-night"/></svg><span>Work phone</span></li>
+            <li data-device="phone"><svg class="pic" aria-hidden="true"><use href="#p-cake"/></svg><span>This phone</span></li>
+            <li data-device="old"><svg class="pic" aria-hidden="true"><use href="#p-dog"/></svg><span>Old phone</span></li>
+            <li data-device="phone"><svg class="pic" aria-hidden="true"><use href="#p-sunset"/></svg><span>This phone</span></li>
+            <li data-device="work"><svg class="pic" aria-hidden="true"><use href="#p-food"/></svg><span>Work phone</span></li>
+            <li data-device="old"><svg class="pic" aria-hidden="true"><use href="#p-balloon"/></svg><span>Old phone</span></li>
+            <li data-device="phone"><svg class="pic" aria-hidden="true"><use href="#p-flower"/></svg><span>This phone</span></li>
+        </ul>
+        <p class="meta" id="gallery-count" aria-live="polite">Try it: choose a device.</p>
+      </div>
     </section>
 
-    <section class="wrap">
-      <h2>Why people use it</h2>
+    <section class="wrap feature flip" id="family">
+      <div>
+        <h2>The whole family, one place</h2>
+        <p>Every phone at home backs up to the same computer. Open Photank there to see everyone's photos. Each person has their own folder, so nothing gets mixed up.</p>
+        <ul class="ticks">
+          <li>Share an album, one phone or everything with family</li>
+          <li>Shared photos appear in their app, under Shared</li>
+          <li>Stop sharing whenever you like</li>
+        </ul>
+      </div>
+      <div class="demo">
+        <ul class="people">
+            <li><div class="stack"><svg class="pic" aria-hidden="true"><use href="#p-beach"/></svg><svg class="pic" aria-hidden="true"><use href="#p-cake"/></svg><svg class="pic" aria-hidden="true"><use href="#p-dog"/></svg><svg class="pic" aria-hidden="true"><use href="#p-flower"/></svg></div><strong>Mum</strong></li>
+            <li><div class="stack"><svg class="pic" aria-hidden="true"><use href="#p-night"/></svg><svg class="pic" aria-hidden="true"><use href="#p-hills"/></svg><svg class="pic" aria-hidden="true"><use href="#p-sunset"/></svg><svg class="pic" aria-hidden="true"><use href="#p-food"/></svg></div><strong>Dad</strong></li>
+            <li><div class="stack"><svg class="pic" aria-hidden="true"><use href="#p-balloon"/></svg><svg class="pic" aria-hidden="true"><use href="#p-food"/></svg><svg class="pic" aria-hidden="true"><use href="#p-cake"/></svg><svg class="pic" aria-hidden="true"><use href="#p-sunset"/></svg></div><strong>Maya</strong></li>
+            <li><div class="stack"><svg class="pic" aria-hidden="true"><use href="#p-flower"/></svg><svg class="pic" aria-hidden="true"><use href="#p-dog"/></svg><svg class="pic" aria-hidden="true"><use href="#p-hills"/></svg><svg class="pic" aria-hidden="true"><use href="#p-beach"/></svg></div><strong>Grandpa</strong></li>
+        </ul>
+        <p class="meta">One computer, a folder for each person.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="why">
+      <h2>Made to keep photos safe</h2>
       <ul class="reasons">
         <li><h3>Full quality</h3><p>Photos, Live Photos and 4K videos are saved exactly as they are on your phone. Nothing is shrunk.</p></li>
+        <li><h3>No cloud needed</h3><p>Photos go straight to your computer over your home Wi&#8209;Fi. There is no storage plan to pay for.</p></li>
         <li><h3>Normal folders</h3><p>Your photos are ordinary files in a folder you choose, even on an external drive. They are still yours if you stop using Photank.</p></li>
+        <li><h3>Carries on by itself</h3><p>If the Wi&#8209;Fi drops or you leave home, the backup continues from the same place next time.</p></li>
         <li><h3>Free up space safely</h3><p>Photank removes a photo from your phone only when you ask, and only after checking that your computer has an identical copy.</p></li>
-        <li><h3>The whole family</h3><p>Back up every phone at home to one computer. Everyone gets their own folder, and nothing is shared unless they choose to.</p></li>
+        <li><h3>Undo a delete</h3><p>Photos you delete in Photank go to Recently Deleted first, so you can bring them back.</p></li>
       </ul>
+    </section>
+
+    <section class="wrap" id="setup">
+      <h2>Set it up</h2>
+      <p class="notice"><strong>This is a test version.</strong> Keep your current photo backup running while you try it, and do not use Free up space on photos you have nowhere else.</p>
+      <ol class="steps setup">
+        <li>
+          <h3>Install it on your computer</h3>
+          <p>Download it above, then open the steps for your computer. When Photank opens, choose <strong>Continue with Google</strong>.</p>
+          <details>
+            <summary>Mac</summary>
+            <ol>
+              <li>Open <code>Photank-Mac.pkg</code>.</li>
+              <li>If your Mac says it cannot check the file, choose <strong>Done</strong>. Open System Settings, then Privacy &amp; Security, and choose <strong>Open Anyway</strong>.</li>
+              <li>Follow the steps. If asked about the local network or incoming connections, choose <strong>Allow</strong>.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Windows</summary>
+            <p>We have not tried this version on a Windows PC yet, so you may run into problems.</p>
+            <ol>
+              <li>Right-click the downloaded file and choose <strong>Extract All</strong>.</li>
+              <li>In the new folder, open <code>Install-Photank.bat</code>.</li>
+              <li>If Windows shows a blue warning, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+              <li>If asked about the firewall, allow <strong>private networks</strong>.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Linux</summary>
+            <p>For 64-bit Intel and AMD computers. Open a terminal and run these two lines:</p>
+            <pre><code>mkdir -p ~/photank &amp;&amp; tar -xzf ~/Downloads/photank-linux-amd64.tar.gz -C ~/photank
+bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
+            <p>If you use a firewall, allow TCP port 9443 and UDP port 5353 on your home network.</p>
+          </details>
+        </li>
+        <li>
+          <h3>Install it on your Android phone</h3>
+          <p>Open <strong>photank.com</strong> on your phone and choose <strong>Download for Android</strong>. Android asks you to allow installs from your browser; you can turn that off again afterwards.</p>
+        </li>
+        <li>
+          <h3>Connect them</h3>
+          <p>Put both on the same home Wi&#8209;Fi, not a guest network, and open Photank on your phone. It guides you:</p>
+          <ol>
+            <li>Allow access to <strong>all</strong> your photos.</li>
+            <li>Your phone finds your computer.</li>
+            <li>Both show a 16-character code. If the codes are the same, tap <strong>Matches</strong> on your phone and <strong>Approve</strong> on your computer within 90 seconds.</li>
+            <li>Sign in with the same Google account as on your computer.</li>
+          </ol>
+        </li>
+        <li>
+          <h3>Let the first backup finish</h3>
+          <p>It starts by itself and can take hours if you have many photos. Plug both in and keep your computer awake. If it stops, it carries on from the same place next time.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="wrap" id="questions">
@@ -116,6 +234,18 @@
         <summary>Is it really private?</summary>
         <p>Yes. Your photos go straight from your phone to your computer over an encrypted connection. There are no Photank servers, no ads and no third-party tracking.</p>
         <p>You sign in with Google or Apple so your computer knows which phones are yours. No photos are sent to them. You can also choose to keep an encrypted extra copy in your own online storage; that is off unless you set it up. <a href="privacy.html">Read the privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Can my family see my photos?</summary>
+        <p>Not on their phones, unless you share with them. On the computer, anyone who can open Photank or its photo folder can see everyone's backed-up photos, so use a computer your family is happy to share.</p>
+      </details>
+      <details>
+        <summary>Can I see all my photos when I am out?</summary>
+        <p>Photos that are still on your phone, yes. Photos that are only on your computer open when your phone is on your home Wi&#8209;Fi and the computer is on, because Photank never puts them on the internet.</p>
+      </details>
+      <details>
+        <summary>What happens when I get a new phone?</summary>
+        <p>Install Photank, connect it and sign in with the same account. The new phone gets its own folder, and your old phone's photos stay where they are.</p>
       </details>
       <details>
         <summary>Where are my photos saved?</summary>
