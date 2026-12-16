@@ -140,6 +140,19 @@ nav a:not(.btn):hover { color: var(--accent); }
 .how p { margin: 0; color: var(--muted); }
 .how strong { color: var(--text); }
 
+/* Lost phone */
+.dark .lead, .dark .meta { color: #d9c6d6; }
+.rescue { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3vw, 2.25rem); text-align: center; }
+.rescue p { margin: 0; color: #d9c6d6; }
+.rescue strong { color: #fff; }
+.mini { display: grid; align-content: center; width: 11rem; aspect-ratio: 0.82; margin: 0 auto 1.25rem; padding: 0.9rem; border: 7px solid #fff; border-radius: 30px; background: #faf6f7; }
+.mini .stack { margin: 0; }
+.mini.gone { border-style: dashed; border-color: #8d6f92; background: none; transform: rotate(-7deg); }
+.mini.gone .stack { opacity: 0.35; filter: grayscale(1); }
+.signin { display: grid; justify-items: center; gap: 0.9rem; }
+.face { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #8f2a5b; color: #fff; font-size: 1.7rem; font-weight: 800; }
+.fake { padding: 0.55rem 0.5rem; border: 1px solid #e9dde2; border-radius: 10px; background: #fff; color: #2b1026; font-size: 0.78rem; font-weight: 700; }
+
 /* Reasons */
 .reasons { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
 .reasons li { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; }
@@ -201,7 +214,7 @@ details p { margin: 0 0 1rem; color: var(--muted); max-width: 44rem; }
 
 @media (max-width: 760px) {
   nav a:not(:last-child) { display: none; } /* the sections follow one another, and the footer has the rest */
-  .hero, .feature, .split, .how { grid-template-columns: minmax(0, 1fr); }
+  .hero, .feature, .split, .how, .rescue { grid-template-columns: minmax(0, 1fr); }
   .flip > div:first-child { order: 0; }
   .side { position: static; }
   .page { padding: 1.25rem; margin: 1rem 1rem 3rem; }

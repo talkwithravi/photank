@@ -21,7 +21,7 @@
        photank-available lists what is there: mac, windows, linux, android. -->
   <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-2">
   <meta name="photank-available" content="mac,windows,linux,android">
-  <link rel="stylesheet" href="site.css?v=5c98cc1b42">
+  <link rel="stylesheet" href="site.css?v=301c7dff82">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=0528a47e57">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=08f16f27e1">
 </head>
@@ -59,7 +59,7 @@
           <a class="btn" id="hero-download" href="#install">Get Photank</a>
           <a class="btn quiet" href="#install">All downloads</a>
         </p>
-        <p class="watch"><a href="#demo">Watch the 30-second demo</a></p>
+        <p class="watch"><a href="#demo">Watch the one-minute demo</a></p>
         <p class="meta" id="hero-note">For Mac, Windows, Linux and Android. iPhone is coming soon.</p>
       </div>
 
@@ -96,18 +96,18 @@
     </div>
 
     <section class="band dark" id="demo"><div class="wrap">
-      <h2 class="center">See how it works in 30 seconds</h2>
+      <h2 class="center">See how it works in one minute</h2>
       <figure class="video">
-        <video id="demo-video" src="demo.mp4?v=cad32c282c" poster="demo.jpg?v=19a14b51ac" width="1280" height="720" controls muted playsinline preload="none" aria-describedby="demo-text"></video>
+        <video id="demo-video" src="demo.mp4?v=0e0754de91" poster="demo.jpg?v=91f2948532" width="1280" height="720" controls muted playsinline preload="none" aria-describedby="demo-text"></video>
         <button type="button" id="demo-play" aria-label="Play the demo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        <figcaption id="demo-text">An illustrated example with no sound: install Photank on a computer and two phones, check that the codes match, let the photos back up over home Wi&#8209;Fi, then share Mum's photos with Dad.</figcaption>
+        <figcaption id="demo-text">An illustrated example with no sound: install Photank, check that the codes match, sign in with the same Google account, and back up over home Wi&#8209;Fi. Mum sees the photos from both her phones, shares some with Dad, then loses her phone and gets everything back on a new one.</figcaption>
       </figure>
     </div></section>
 
     <section class="band surface" id="devices"><div class="wrap feature">
       <div>
         <h2>All your devices, one library</h2>
-        <p>Use more than one phone, or still have photos on an old one? Back them all up with the same account. Then open Photank on any of them and see everything together.</p>
+        <p>Use more than one phone, or still have photos on an old one? Sign in with the <strong>same Google account</strong> on each one. Then open Photank on any of them and see every photo together.</p>
         <ul class="ticks">
           <li>See all devices at once, or pick just one</li>
           <li>Save a photo from one phone to another</li>
@@ -195,6 +195,17 @@
         <li><h3>They see it at home</h3><p>It appears with their own photos. Nothing is copied twice on your computer.</p></li>
       </ol>
       <p class="center meta">You can stop sharing at any time. Copies someone has already saved stay on their phone.</p>
+    </div></section>
+
+    <section class="band dark" id="lost"><div class="wrap">
+      <h2 class="center">Lost your phone? Not your photos.</h2>
+      <p class="center lead">Everything already backed up is safe on your computer. Sign in on a new phone and it is all there again.</p>
+      <ol class="rescue">
+        <li><div class="mini gone"><div class="stack"><svg class="pic" aria-hidden="true"><use href="#p-beach"/></svg><svg class="pic" aria-hidden="true"><use href="#p-cake"/></svg><svg class="pic" aria-hidden="true"><use href="#p-dog"/></svg><svg class="pic" aria-hidden="true"><use href="#p-flower"/></svg></div></div><h3>Your phone is gone</h3><p>In Photank on your computer, remove the lost phone so it can no longer connect. Choose <strong>Keep files on disk</strong>.</p></li>
+        <li><div class="mini"><div class="signin"><span class="face" aria-hidden="true">M</span><span class="fake">Continue with Google</span></div></div><h3>Sign in on a new phone</h3><p>Install Photank at home, check the code with your computer, and use the <strong>same account</strong> as before.</p></li>
+        <li><div class="mini"><div class="stack"><svg class="pic" aria-hidden="true"><use href="#p-beach"/></svg><svg class="pic" aria-hidden="true"><use href="#p-cake"/></svg><svg class="pic" aria-hidden="true"><use href="#p-dog"/></svg><svg class="pic" aria-hidden="true"><use href="#p-flower"/></svg></div></div><h3>Your photos are back</h3><p>See every photo from your lost phone, and save any of them to the new one.</p></li>
+      </ol>
+      <p class="center meta">Photos taken after the last backup were only on the lost phone, so let Photank back up often.</p>
     </div></section>
 
     <section class="band soft" id="why"><div class="wrap">
@@ -308,8 +319,16 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
         <p>Photos that are still on your phone, yes. Photos that are only on your computer open when your phone is on your home Wi&#8209;Fi and the computer is on, because Photank never puts them on the internet.</p>
       </details>
       <details>
-        <summary>What happens when I get a new phone?</summary>
-        <p>Install Photank, connect it and sign in with the same account. The new phone gets its own folder, and your old phone's photos stay where they are.</p>
+        <summary>Which account should I sign in with?</summary>
+        <p>Use the same one on your computer and on all your phones. Photank uses it to know which photos are yours. Google and Apple count as two different accounts, so pick one and stay with it.</p>
+      </details>
+      <details>
+        <summary>What if I lose my phone or get a new one?</summary>
+        <p>Install Photank on the new phone, connect it to your computer at home and sign in with the same account. The photos from your old phone are still on your computer, and you can see them and save them to the new phone. <a href="#lost">See how</a>.</p>
+      </details>
+      <details>
+        <summary>Can I lock my photos so nobody else at the computer can open them?</summary>
+        <p>Not yet. Photos always travel to your computer over an encrypted connection, but there they are normal files. The app has an early End-to-End Encrypted Sync setting; please leave it off for now, because photos locked with it cannot be viewed or restored yet. We will say here when it is ready.</p>
       </details>
       <details>
         <summary>Where are my photos saved?</summary>
