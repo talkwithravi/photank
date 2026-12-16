@@ -21,7 +21,7 @@
        photank-available lists what is there: mac, windows, linux, android. -->
   <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-2">
   <meta name="photank-available" content="mac,windows,linux,android">
-  <link rel="stylesheet" href="site.css?v=60cd50d85e">
+  <link rel="stylesheet" href="site.css?v=d10403a253">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=0528a47e57">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=08f16f27e1">
 </head>
@@ -132,7 +132,7 @@
         <p>Every phone at home backs up to the same computer. Open Photank there to see everyone's photos. Each person has their own folder, so nothing gets mixed up.</p>
         <ul class="ticks">
           <li>Share an album, one phone or everything with family</li>
-          <li>Shared photos appear in their app, under Shared</li>
+          <li>See shared photos right next to your own</li>
           <li>Stop sharing whenever you like</li>
         </ul>
       </div>
@@ -145,6 +145,46 @@
         </ul>
         <p class="meta">One computer, a folder for each person.</p>
       </div>
+    </div></section>
+
+    <section class="band surface" id="sharing"><div class="wrap">
+      <h2 class="center">See each other's photos</h2>
+      <p class="center lead">Your photos stay yours until you share them. Try it: switch sharing on and off on Mum's phone.</p>
+      <div class="phones">
+        <div class="phone">
+          <h3>Mum's phone</h3>
+          <ul class="gallery">
+            <li><svg class="pic" aria-hidden="true"><use href="#p-beach"/></svg></li>
+            <li><svg class="pic" aria-hidden="true"><use href="#p-cake"/></svg></li>
+            <li><svg class="pic" aria-hidden="true"><use href="#p-flower"/></svg></li>
+          </ul>
+          <button type="button" class="switch" id="share" role="switch" aria-checked="true"><span>Share with Dad</span><i aria-hidden="true"></i></button>
+          <p class="meta" id="share-note">Dad can see these 3 photos.</p>
+        </div>
+        <div class="phone">
+          <h3>Dad's phone</h3>
+          <div class="chips" id="people-chips" role="group" aria-label="Whose photos to show">
+            <button type="button" data-show="all" aria-pressed="true">Everyone</button>
+            <button type="button" data-show="dad" aria-pressed="false">Me</button>
+            <button type="button" data-show="mum" aria-pressed="false">Mum</button>
+          </div>
+          <ul class="gallery" id="dad-photos">
+            <li data-person="dad"><svg class="pic" aria-hidden="true"><use href="#p-night"/></svg><span>Dad</span></li>
+            <li data-person="mum"><svg class="pic" aria-hidden="true"><use href="#p-beach"/></svg><span>From Mum</span></li>
+            <li data-person="dad"><svg class="pic" aria-hidden="true"><use href="#p-hills"/></svg><span>Dad</span></li>
+            <li data-person="mum"><svg class="pic" aria-hidden="true"><use href="#p-cake"/></svg><span>From Mum</span></li>
+            <li data-person="dad"><svg class="pic" aria-hidden="true"><use href="#p-food"/></svg><span>Dad</span></li>
+            <li data-person="mum"><svg class="pic" aria-hidden="true"><use href="#p-flower"/></svg><span>From Mum</span></li>
+          </ul>
+          <p class="meta" id="dad-note" aria-live="polite">6 photos: 3 of Dad's and 3 from Mum.</p>
+        </div>
+      </div>
+      <ol class="how">
+        <li><h3>Pick what to share</h3><p>Select some photos and tap <strong>Share</strong>, or share everything from one phone in Settings.</p></li>
+        <li><h3>Choose who sees it</h3><p>Pick a family member. You decide whether they can save copies or only look.</p></li>
+        <li><h3>They see it at home</h3><p>It appears with their own photos. Nothing is copied twice on your computer.</p></li>
+      </ol>
+      <p class="center meta">You can stop sharing at any time. Copies someone has already saved stay on their phone.</p>
     </div></section>
 
     <section class="band soft" id="why"><div class="wrap">
@@ -228,7 +268,7 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
             <li>Allow access to <strong>all</strong> your photos.</li>
             <li>Your phone finds your computer.</li>
             <li>Both show a 16-character code. If the codes are the same, tap <strong>Matches</strong> on your phone and <strong>Approve</strong> on your computer within 90 seconds.</li>
-            <li>Sign in with the same Google account as on your computer.</li>
+            <li>Sign in with the same Google account as on your computer. Adding someone else? They use their own account and see a 6-digit code, which you type in on the computer.</li>
           </ol>
         </li>
         <li>
@@ -251,7 +291,7 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
       </details>
       <details>
         <summary>Can my family see my photos?</summary>
-        <p>Not on their phones, unless you share with them. On the computer, anyone who can open Photank or its photo folder can see everyone's backed-up photos, so use a computer your family is happy to share.</p>
+        <p>Not on their phones, unless you <a href="#sharing">share with them</a>. On the computer, anyone who can open Photank or its photo folder can see everyone's backed-up photos, so use a computer your family is happy to share.</p>
       </details>
       <details>
         <summary>Can I see all my photos when I am out?</summary>
@@ -291,6 +331,6 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
     <a href="delete-account.html">Delete account</a>
     <a href="mailto:support@photank.com">support@photank.com</a>
   </div></footer>
-  <script src="site.js?v=c030443388"></script>
+  <script src="site.js?v=fca57dc5cf"></script>
 </body>
 </html>

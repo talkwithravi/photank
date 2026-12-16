@@ -111,6 +111,23 @@ nav a:not(.btn):hover { color: var(--accent); }
 .people li { background: var(--soft); border-radius: 18px; padding: clamp(0.6rem, 2vw, 0.9rem); }
 .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-bottom: 0.6rem; }
 
+/* Sharing */
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 24rem)); justify-content: center; gap: clamp(1rem, 4vw, 2.5rem); align-items: start; }
+.phone { background: var(--bg); border: 8px solid var(--text); border-radius: 38px; padding: 1.25rem 1.1rem; }
+.phone h3 { text-align: center; margin-bottom: 1rem; }
+.phone .meta { text-align: center; margin: 0.9rem 0 0; }
+.switch { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 3.25rem; margin-top: 1rem; padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-weight: 650; cursor: pointer; }
+.switch:hover { border-color: var(--accent); }
+.switch i { position: relative; width: 3.1rem; height: 1.8rem; border-radius: 999px; background: var(--muted); transition: background 0.2s; }
+.switch i::after { content: ""; position: absolute; left: 0.2rem; top: 0.2rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--surface); transition: transform 0.2s; }
+.switch[aria-checked="true"] i { background: var(--accent); }
+.switch[aria-checked="true"] i::after { transform: translateX(1.3rem); }
+.how { list-style: none; margin: clamp(2rem, 5vw, 3rem) 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); counter-reset: how; }
+.how li { position: relative; padding-left: 3.1rem; }
+.how li::before { counter-increment: how; content: counter(how); position: absolute; left: 0; top: -0.15rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.how p { margin: 0; color: var(--muted); }
+.how strong { color: var(--text); }
+
 /* Reasons */
 .reasons { list-style: none; margin: 2.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
 .reasons li { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 1.5rem; }
@@ -172,7 +189,7 @@ details p { margin: 0 0 1rem; color: var(--muted); max-width: 44rem; }
 
 @media (max-width: 760px) {
   nav a:not(:last-child) { display: none; } /* the sections follow one another, and the footer has the rest */
-  .hero, .feature, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero, .feature, .split, .how { grid-template-columns: minmax(0, 1fr); }
   .flip > div:first-child { order: 0; }
   .side { position: static; }
   .page { padding: 1.25rem; margin: 1rem 1rem 3rem; }
@@ -180,7 +197,8 @@ details p { margin: 0 0 1rem; color: var(--muted); max-width: 44rem; }
 
 @media (max-width: 560px) {
   .actions .btn { flex: 1 1 100%; }
-  .chips { display: grid; grid-template-columns: 1fr 1fr; }
+  #devices .chips { display: grid; grid-template-columns: 1fr 1fr; }
+  .phones { grid-template-columns: minmax(0, 24rem); }
   .buttons .btn { flex: 1 1 100%; }
   /* One list instead of six boxes */
   .reasons { grid-template-columns: 1fr; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0 1.1rem; }
@@ -196,4 +214,5 @@ details p { margin: 0 0 1rem; color: var(--muted); max-width: 44rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .flow { animation: none; }
+  .switch i, .switch i::after { transition: none; }
 }
