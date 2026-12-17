@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- Address of the published files; empty means nothing can be downloaded yet.
        photank-available lists what is there: mac, windows, linux, android. -->
-  <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-3">
+  <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-4">
   <meta name="photank-available" content="mac,windows,linux,android">
   <link rel="stylesheet" href="site.css?v=301c7dff82">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=0528a47e57">
@@ -251,7 +251,7 @@
       <ol class="steps setup">
         <li>
           <h3>Install it on your computer</h3>
-          <p>Download it above, then open the steps for your computer. When Photank opens, choose <strong>Continue with Google</strong>.</p>
+          <p>Download it above, then open the steps for your computer. When Photank opens, leave it open: it waits for your phone. You don't need to sign in on the computer.</p>
           <details>
             <summary>Steps for Mac</summary>
             <ol>
@@ -287,9 +287,9 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
           <p>Put both on the same home Wi&#8209;Fi, not a guest network, and open Photank on your phone. It guides you:</p>
           <ol>
             <li>Allow access to <strong>all</strong> your photos.</li>
-            <li>Your phone finds your computer.</li>
-            <li>Both show a 16-character code. If the codes are the same, tap <strong>Matches</strong> on your phone and <strong>Approve</strong> on your computer within 90 seconds.</li>
-            <li>Sign in with the same Google account as on your computer. Adding someone else? They use their own account and see a 6-digit code, which you type in on the computer.</li>
+            <li>Tap <strong>Scan code</strong> and point your phone at the code on your computer's screen.</li>
+            <li>Choose <strong>Approve</strong> on your computer within 90 seconds. Can't scan? Your phone can also find your computer on Wi&#8209;Fi: then first check that both show the same 16-character code and tap <strong>Matches</strong> on your phone.</li>
+            <li>Sign in on your phone. That also sets up your computer, so you only do it once. Adding another phone of yours? Use the same account. Adding someone else? They use their own account and see a 6-digit code, which you type in on the computer.</li>
           </ol>
         </li>
         <li>
@@ -320,7 +320,7 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
       </details>
       <details>
         <summary>Which account should I sign in with?</summary>
-        <p>Use the same one on your computer and on all your phones. Photank uses it to know which photos are yours. Google and Apple count as two different accounts, so pick one and stay with it.</p>
+        <p>Use the same one on all your phones. Your computer uses the account from the first phone you connect. Photank uses it to know which photos are yours. Google and Apple count as two different accounts, so pick one and stay with it.</p>
       </details>
       <details>
         <summary>What if I lose my phone or get a new one?</summary>

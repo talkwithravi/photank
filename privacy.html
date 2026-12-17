@@ -68,6 +68,9 @@
     <h3>3. Optional Encrypted Disaster Vault (off unless you turn it on)</h3>
     <p>If you choose to configure <strong>Encrypted Disaster Vault</strong> in the desktop dashboard (off by default), your computer encrypts each photo locally into an opaque zero-knowledge <code>.rdv</code> blob (PBKDF2 + HKDF + AES-256-GCM; keyed-HMAC object IDs with no plaintext filenames or metadata) before uploading it only to the S3-compatible bucket or Google Drive account (<code>drive.file</code> scope) that you own and configure. Encryption passphrases and S3 secrets are stored in your computer's OS keychain, and nothing is ever sent to Photank servers.</p>
 
+    <h2>Your camera</h2>
+    <p>Photank uses the camera only when you tap <strong>Scan code</strong> to connect your phone to your computer. The code is read on your phone. No picture is saved or sent.</p>
+
     <h2>App store crash reports</h2>
     <p>If you have allowed it in your phone's settings, Google Play or Apple may share anonymous crash and performance reports with us through their developer consoles. That is controlled by your phone's operating system, not by Photank.</p>
 
