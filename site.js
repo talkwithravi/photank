@@ -6,7 +6,7 @@
     mac: {
       label: 'Mac',
       href: 'releases/latest/Photank-Mac.pkg',
-      note: 'For macOS 12 or later. Your Mac will ask you to confirm it; see the steps below.'
+      note: 'For macOS 12 or later. Checked by Apple.'
     },
     windows: {
       label: 'Windows',
@@ -55,7 +55,7 @@
   document.getElementById('download-phone').setAttribute('aria-label', 'Download for Android');
   note('phone-note', 'android');
 
-  // The button at the top goes straight to this device's file. An iPhone has none yet.
+  // The button at the top goes straight to this device's file. An iPhone has none.
   const mine = onAndroid ? 'android' : onIphone ? undefined : first;
   if (available.includes(mine)) {
     const hero = document.getElementById('hero-download');
