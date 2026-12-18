@@ -223,6 +223,12 @@
     <section class="band glow" id="install"><div class="wrap">
       <h2 class="center">Get Photank</h2>
       <p class="center lead">You need it on your computer and on each phone. This is a test version.</p>
+      <div class="card" id="on-phone" hidden>
+        <h3>You are on your phone</h3>
+        <p>Photank also needs to be on your computer at home: that is where your photos are saved. Send yourself this page and open it on the computer.</p>
+        <p class="buttons"><button class="btn" id="send-link" type="button">Send this page to my computer</button></p>
+        <p class="meta" id="send-note" aria-live="polite"></p>
+      </div>
       <div id="released" hidden><div class="downloads">
         <div class="card" id="for-computer">
           <h3>1. On your computer</h3>
@@ -236,8 +242,8 @@
         </div>
       </div></div>
       <div class="card" id="soon">
-        <h3>Coming soon</h3>
-        <p>Photank is in private testing. You will be able to download it here.</p>
+        <h3>Downloads</h3>
+        <p>Every file for Mac, Windows, Linux and Android is on the <a href="https://github.com/talkwithravi/photank/releases">release page</a>. Turn on JavaScript here and this page picks the right one for you.</p>
       </div>
       <p class="center fine"><a href="#setup">How to set it up</a> <a id="checksums" href="#install" hidden>File checksums</a></p>
     </div></section>
@@ -359,6 +365,6 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
     <a href="delete-account.html">Delete account</a>
     <a href="mailto:support@photank.com">support@photank.com</a>
   </div></footer>
-  <script src="site.js?v=fe5b065ee1"></script>
+  <script src="site.js?v=e8730ba817"></script>
 </body>
 </html>

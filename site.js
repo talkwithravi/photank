@@ -44,16 +44,50 @@
   const first = computers.includes(own) ? own : computers[0];
   const row = document.getElementById('computers');
   for (const key of [first, ...computers.filter(k => k !== first)].filter(Boolean)) {
-    const link = Object.assign(document.createElement('a'), { href: url(key), textContent: DOWNLOADS[key].label, className: key === first ? 'btn' : 'btn quiet' });
+    const link = Object.assign(document.createElement('a'), { href: url(key), textContent: DOWNLOADS[key].label, className: key === first && !onAndroid && !onIphone ? 'btn' : 'btn quiet' });
     link.setAttribute('aria-label', `Download for ${DOWNLOADS[key].label}`);
     row.append(link, ' ');
   }
   document.getElementById('for-computer').hidden = !first;
   document.getElementById('for-phone').hidden = !available.includes('android');
   if (first) note('download-note', first);
-  document.getElementById('download-phone').href = url('android');
-  document.getElementById('download-phone').setAttribute('aria-label', 'Download for Android');
+  const phoneButton = document.getElementById('download-phone');
+  phoneButton.href = url('android');
+  phoneButton.setAttribute('aria-label', 'Download for Android');
   note('phone-note', 'android');
+
+  // Suggest what fits the device this page is open on.
+  const iphoneSoon = document.querySelector('#for-phone .btn.soon');
+  if (onAndroid) {
+    if (iphoneSoon) iphoneSoon.hidden = true;
+  } else if (onIphone) {
+    phoneButton.className = 'btn quiet';
+    document.getElementById('phone-note').textContent =
+      'The iPhone app is still being checked by Apple. You can already install Photank on your computer.';
+  } else {
+    // On a computer an Android file is no use: say how to get it onto the phone.
+    phoneButton.className = 'btn quiet';
+    document.getElementById('phone-note').textContent =
+      'Open photank.com on your Android phone and tap Download there. Install Photank on this computer first.';
+  }
+  if (onAndroid || onIphone) {
+    document.getElementById('on-phone').hidden = false;
+    const sendNote = document.getElementById('send-note');
+    document.getElementById('send-link').addEventListener('click', async () => {
+      const page = 'https://photank.com/#install';
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: 'Install Photank on your computer', text: 'Install Photank on this computer:', url: page });
+          return;
+        }
+        await navigator.clipboard.writeText(page);
+        sendNote.textContent = 'Link copied. Send it to yourself by email or message and open it on your computer.';
+      } catch (e) {
+        if (e && e.name === 'AbortError') return; // the person closed the share sheet
+        sendNote.textContent = 'On your computer, open photank.com.';
+      }
+    });
+  }
 
   // The button at the top goes straight to this device's file. An iPhone has none.
   const mine = onAndroid ? 'android' : onIphone ? undefined : first;
