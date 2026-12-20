@@ -76,7 +76,6 @@ nav a:not(.btn):hover { color: var(--accent); }
 .btn.quiet { background: transparent; color: var(--accent); border-color: var(--border); }
 .btn.quiet:hover { border-color: var(--accent); }
 .btn.small { min-height: 2.75rem; padding: 0.3rem 1.1rem; border-radius: 12px; font-size: 0.95rem; white-space: nowrap; }
-.btn.soon { background: var(--soft); border-color: var(--soft); color: var(--muted); font-weight: 600; }
 
 /* Top */
 .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2.25rem, 6vw, 5rem); }

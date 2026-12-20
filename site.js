@@ -57,18 +57,20 @@
   note('phone-note', 'android');
 
   // Suggest what fits the device this page is open on.
-  const iphoneSoon = document.querySelector('#for-phone .btn.soon');
+  const iphoneButton = document.getElementById('download-iphone');
+  iphoneButton.setAttribute('aria-label', 'Get the iPhone test version');
   if (onAndroid) {
-    if (iphoneSoon) iphoneSoon.hidden = true;
+    iphoneButton.hidden = true;
   } else if (onIphone) {
-    phoneButton.className = 'btn quiet';
+    phoneButton.hidden = true;
     document.getElementById('phone-note').textContent =
-      'The iPhone app is still being checked by Apple. You can already install Photank on your computer.';
+      'Install TestFlight from the App Store first, then tap iPhone. Install Photank on your computer too.';
   } else {
-    // On a computer an Android file is no use: say how to get it onto the phone.
+    // On a computer the phone apps are no use: say how to get them onto the phone.
     phoneButton.className = 'btn quiet';
+    iphoneButton.className = 'btn quiet';
     document.getElementById('phone-note').textContent =
-      'Open photank.com on your Android phone and tap Download there. Install Photank on this computer first.';
+      'Open photank.com on your phone to install it there. Install Photank on this computer first.';
   }
   if (onAndroid || onIphone) {
     document.getElementById('on-phone').hidden = false;
@@ -89,12 +91,16 @@
     });
   }
 
-  // The button at the top goes straight to this device's file. An iPhone has none.
+  // The button at the top goes straight to this device's app.
   const mine = onAndroid ? 'android' : onIphone ? undefined : first;
   if (available.includes(mine)) {
     const hero = document.getElementById('hero-download');
     hero.textContent = `Download for ${DOWNLOADS[mine].label}`;
     hero.href = url(mine);
+  } else if (onIphone) {
+    const hero = document.getElementById('hero-download');
+    hero.textContent = 'Get Photank for iPhone';
+    hero.href = iphoneButton.href;
   }
   const checksums = document.getElementById('checksums');
   checksums.href = `${base}/SHA256SUMS`;
