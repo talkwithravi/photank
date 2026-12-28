@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- Address of the published files; empty means nothing can be downloaded yet.
        photank-available lists what is there: mac, windows, linux, android. -->
-  <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-8">
+  <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-9">
   <meta name="photank-available" content="mac,windows,linux,android">
   <link rel="stylesheet" href="site.css?v=3168dd1c1e">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=0528a47e57">
@@ -147,50 +147,80 @@
         <p class="notice"><strong>This is a test version.</strong> Keep your current photo backup running while you try it, and do not use Free up space on photos you have nowhere else.</p>
       </div>
       <ol class="steps setup">
-        <li>
-          <h3>Install it on your computer</h3>
-          <p>Download it above, then open the steps for your computer. When Photank opens, leave it open: it waits for your phone. You don't need to sign in on the computer.</p>
-          <details>
-            <summary>Steps for Mac</summary>
-            <ol>
-              <li>Open <code>Photank-Mac.pkg</code>.</li>
-              <li>Follow the steps. If asked about the local network or incoming connections, choose <strong>Allow</strong>.</li>
-            </ol>
-          </details>
-          <details>
-            <summary>Steps for Windows</summary>
-            <p>We have not tried this version on a Windows PC yet, so you may run into problems.</p>
-            <ol>
-              <li>Right-click the downloaded file and choose <strong>Extract All</strong>.</li>
-              <li>In the new folder, open <code>Install-Photank.bat</code>.</li>
-              <li>If Windows shows a blue warning, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-              <li>If asked about the firewall, allow <strong>private networks</strong>.</li>
-            </ol>
-          </details>
-          <details>
-            <summary>Steps for Linux</summary>
-            <p>For 64-bit Intel and AMD computers. Open a terminal and run these two lines:</p>
-            <pre><code>mkdir -p ~/photank &amp;&amp; tar -xzf ~/Downloads/photank-linux-amd64.tar.gz -C ~/photank
+          <li>
+            <h3>Install it on your computer</h3>
+            <p>Download it above, then open the steps for your computer. When Photank opens it shows a code to scan: leave it open. You don't need an account on the computer.</p>
+            <details>
+              <summary>Steps for Mac</summary>
+              <ol>
+                <li>Open <code>Photank-Mac.pkg</code> from your Downloads.</li>
+                <li>Click <strong>Continue</strong>, then <strong>Install</strong>, and type your Mac's password when asked.</li>
+                <li>If asked about the local network or incoming connections, choose <strong>Allow</strong>.</li>
+              </ol>
+            </details>
+            <details>
+              <summary>Steps for Windows</summary>
+              <p>We have not tried this version on a Windows PC yet, so you may run into problems.</p>
+              <ol>
+                <li>Open <code>Photank-Setup.exe</code> from your Downloads.</li>
+                <li>If Windows shows a blue warning, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+                <li>Click <strong>Install</strong>, then <strong>Finish</strong>. It works on Intel, AMD and ARM PCs and needs no administrator.</li>
+                <li>If asked about the firewall, keep <strong>Private networks</strong> ticked and choose <strong>Allow</strong>.</li>
+              </ol>
+            </details>
+            <details>
+              <summary>Steps for Linux</summary>
+              <p>For 64-bit Intel and AMD computers. Open a terminal and run these two lines:</p>
+              <pre><code>mkdir -p ~/photank &amp;&amp; tar -xzf ~/Downloads/photank-linux-amd64.tar.gz -C ~/photank
 bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
-            <p>If you use a firewall, allow TCP port 9443 and UDP port 5353 on your home network.</p>
+              <p>If you use a firewall, allow TCP port 9443 and UDP port 5353 on your home network.</p>
+            </details>
+          </li>
+          <li>
+            <h3>Install it on your phone</h3>
+            <details>
+              <summary>Steps for Android</summary>
+              <ol>
+                <li>On your phone, open <strong>photank.com</strong> and tap <strong>Android</strong>.</li>
+                <li>Open the downloaded <code>Photank.apk</code>, from the notification or your Downloads.</li>
+                <li>If Android says it can't install apps from this source, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>. You can turn it off again afterwards.</li>
+                <li>If Google Play Protect warns about an unknown app, tap <strong>More details</strong>, then <strong>Install anyway</strong>. Photank is not in the Play Store yet.</li>
+              </ol>
+            </details>
+            <details>
+              <summary>Steps for iPhone</summary>
+              <ol>
+                <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store: Apple's free app for test versions.</li>
+                <li>On your iPhone, open <strong>photank.com</strong> and tap <strong>iPhone</strong>. TestFlight opens.</li>
+                <li>Tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
+              </ol>
+            </details>
+          </li>
+          <li>
+            <h3>Connect your phone</h3>
+            <p>Put your phone and computer on the same home Wi&#8209;Fi, not a guest network. Then open Photank on your phone:</p>
+            <ol>
+              <li><strong>Scan the code</strong> on your computer's screen.</li>
+              <li><strong>Sign in</strong>. Use the same account on all your phones.</li>
+              <li><strong>Allow</strong> access to all your photos, and on iPhone also to devices on your local network.</li>
+            </ol>
+            <p class="meta">Can't scan? Tap <strong>Find my computer on Wi&#8209;Fi</strong>, then choose <strong>Approve</strong> on your computer.</p>
+          </li>
+          <li>
+            <h3>Let the first backup finish</h3>
+            <p>It starts by itself. A big library can take a few hours: keep the phone on the charger with Photank open, and the computer on. When it is done, your phone shows <strong>Backed up</strong> and your computer shows your phone with its photos.</p>
+            <p>After that, new photos are backed up when your phone is at home on the Wi&#8209;Fi and your computer is on. If your phone hasn't backed up for 2 days, it tells you.</p>
+          <details>
+            <summary>If something doesn't work</summary>
+            <ul>
+              <li><strong>The phone can't find the computer:</strong> check both are on the same Wi&#8209;Fi, the computer is awake and Photank is open on it. On iPhone, turn on <strong>Settings &gt; Privacy &amp; Security &gt; Local Network &gt; Photank</strong>.</li>
+              <li><strong>Your photos are on an external drive:</strong> keep it plugged in. If Photank on the computer says it can't find the drive, connect it, and unlock it if your computer asks.</li>
+              <li><strong>Updating:</strong> download the new version from this page and install it over the old one. Your photos, settings and connected phones stay.</li>
+              <li><strong>Still stuck:</strong> ask the person who sent you this link, and say what the screen shows.</li>
+            </ul>
           </details>
-        </li>
-        <li>
-          <h3>Install it on your phone</h3>
-          <p><strong>Android:</strong> open <strong>photank.com</strong> on your phone and tap <strong>Download for Android</strong>. Android asks you to allow installs from your browser; you can turn that off afterwards.</p>
-          <p><strong>iPhone:</strong> install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a>, Apple's free app for test versions. Then open <strong>photank.com</strong> on your iPhone, tap <strong>iPhone</strong> and choose <strong>Accept</strong>, then <strong>Install</strong>.</p>
-        </li>
-        <li>
-          <h3>Open Photank on your phone</h3>
-          <p>With both on the same home Wi&#8209;Fi, it takes three taps:</p>
-          <ol>
-            <li><strong>Scan the code</strong> on your computer's screen.</li>
-            <li><strong>Sign in</strong>. Use the same account on all your phones.</li>
-            <li><strong>Allow access to all your photos</strong>. The first backup starts by itself; keep your computer on until it finishes.</li>
-          </ol>
-          <p class="meta">Can't scan? Tap <strong>Find my computer on Wi&#8209;Fi</strong>, then choose <strong>Approve</strong> on your computer.</p>
-        </li>
-      </ol>
+          </li>
+        </ol>
     </div></section>
 
     <section class="band" id="questions"><div class="wrap split">
@@ -215,6 +245,7 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
       <details>
         <summary>Where are my photos saved?</summary>
         <p>In <code>Pictures/Photank-Vault</code> on your computer, or any folder or external drive you pick under Settings in Photank on your computer.</p>
+        <p>On an external drive, keep it plugged in. If the drive has a password, a Mac asks for it after every restart and backups wait until you type it: tick <strong>Remember this password in my keychain</strong> once, and the drive opens by itself.</p>
       </details>
       <details>
         <summary>Should I keep a second copy?</summary>
@@ -238,6 +269,6 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
     <a href="delete-account.html">Delete account</a>
     <a href="mailto:support@photank.com">support@photank.com</a>
   </div></footer>
-  <script src="site.js?v=44757e2275"></script>
+  <script src="site.js?v=c99b3c24ac"></script>
 </body>
 </html>

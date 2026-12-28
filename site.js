@@ -10,7 +10,7 @@
     },
     windows: {
       label: 'Windows',
-      href: 'releases/latest/photank-windows-amd64.zip',
+      href: 'releases/latest/Photank-Setup.exe',
       note: 'For Windows 10 and 11. Not tried on a Windows PC yet; see the steps below.'
     },
     linux: {
