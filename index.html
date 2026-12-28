@@ -21,7 +21,7 @@
        photank-available lists what is there: mac, windows, linux, android. -->
   <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-9">
   <meta name="photank-available" content="mac,windows,linux,android">
-  <link rel="stylesheet" href="site.css?v=3168dd1c1e">
+  <link rel="stylesheet" href="site.css?v=be9749b900">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=0528a47e57">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=08f16f27e1">
 </head>
@@ -44,7 +44,7 @@
       <a href="#setup">Set up</a>
       <a href="#questions">Questions</a>
       <a href="privacy.html">Privacy</a>
-      <a class="btn small" href="#install">Get Photank</a>
+      <a class="btn small" href="download.html">Get Photank</a>
     </nav>
   </div></header>
 
@@ -55,8 +55,8 @@
         <p class="lead">Photank backs up your whole family's phones to your own computer. See photos from all your devices together, in full quality, with no cloud.</p>
 
         <p class="actions">
-          <a class="btn" id="hero-download" href="#install">Get Photank</a>
-          <a class="btn quiet" href="#install">All downloads</a>
+          <a class="btn" id="hero-download" href="download.html">Get Photank</a>
+          <a class="btn quiet" href="download.html">All downloads</a>
         </p>
         <p class="watch"><a href="#demo">Watch the 30-second demo</a></p>
         <p class="meta" id="hero-note">For Mac, Windows, Linux, Android and iPhone.</p>
@@ -137,7 +137,7 @@
         <h3>Downloads</h3>
         <p>Every file for Mac, Windows, Linux and Android is on the <a href="https://github.com/talkwithravi/photank/releases">release page</a>. Turn on JavaScript here and this page picks the right one for you.</p>
       </div>
-      <p class="center fine"><a href="#setup">How to set it up</a> <a id="checksums" href="#install" hidden>File checksums</a></p>
+      <p class="center fine"><a href="#setup">How to set it up</a> <a href="download.html">All downloads</a> <a id="checksums" href="#install" hidden>File checksums</a></p>
     </div></section>
 
     <section class="band surface" id="setup"><div class="wrap split">
@@ -150,7 +150,7 @@
           <li>
             <h3>Install it on your computer</h3>
             <p>Download it above, then open the steps for your computer. When Photank opens it shows a code to scan: leave it open. You don't need an account on the computer.</p>
-            <details>
+            <details id="steps-mac">
               <summary>Steps for Mac</summary>
               <ol>
                 <li>Open <code>Photank-Mac.pkg</code> from your Downloads.</li>
@@ -158,9 +158,9 @@
                 <li>If asked about the local network or incoming connections, choose <strong>Allow</strong>.</li>
               </ol>
             </details>
-            <details>
+            <details id="steps-windows">
               <summary>Steps for Windows</summary>
-              <p>We have not tried this version on a Windows PC yet, so you may run into problems.</p>
+              <p>We have tried this version on only one Windows PC so far, so you may run into problems.</p>
               <ol>
                 <li>Open <code>Photank-Setup.exe</code> from your Downloads.</li>
                 <li>If Windows shows a blue warning, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
@@ -168,7 +168,7 @@
                 <li>If asked about the firewall, keep <strong>Private networks</strong> ticked and choose <strong>Allow</strong>.</li>
               </ol>
             </details>
-            <details>
+            <details id="steps-linux">
               <summary>Steps for Linux</summary>
               <p>For 64-bit Intel and AMD computers. Open a terminal and run these two lines:</p>
               <pre><code>mkdir -p ~/photank &amp;&amp; tar -xzf ~/Downloads/photank-linux-amd64.tar.gz -C ~/photank
@@ -178,7 +178,7 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
           </li>
           <li>
             <h3>Install it on your phone</h3>
-            <details>
+            <details id="steps-android">
               <summary>Steps for Android</summary>
               <ol>
                 <li>On your phone, open <strong>photank.com</strong> and tap <strong>Android</strong>.</li>
@@ -187,7 +187,7 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
                 <li>If Google Play Protect warns about an unknown app, tap <strong>More details</strong>, then <strong>Install anyway</strong>. Photank is not in the Play Store yet.</li>
               </ol>
             </details>
-            <details>
+            <details id="steps-iphone">
               <summary>Steps for iPhone</summary>
               <ol>
                 <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store: Apple's free app for test versions.</li>
@@ -269,6 +269,6 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
     <a href="delete-account.html">Delete account</a>
     <a href="mailto:support@photank.com">support@photank.com</a>
   </div></footer>
-  <script src="site.js?v=c99b3c24ac"></script>
+  <script src="site.js?v=a23f023466"></script>
 </body>
 </html>
