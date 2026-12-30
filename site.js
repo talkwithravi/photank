@@ -1,33 +1,36 @@
-// Downloads, for index.html and download.html. They offer only what is published: the address in
-// <meta name="photank-release-base">, the systems in <meta name="photank-available">.
+// Addresses the home page used to have. The app's "get the desktop app" link (#install) and older
+// release notes (#setup) use them, so they go on to the page that has those steps now.
+(() => {
+  if (document.getElementById('systems')) return;
+  const MOVED = {
+    '#install': '', '#setup': '#setup', '#steps-mac': '#mac', '#steps-windows': '#windows',
+    '#steps-linux': '#linux', '#steps-android': '#android', '#steps-iphone': '#iphone'
+  };
+  const forward = () => {
+    if (Object.hasOwn(MOVED, location.hash)) location.replace(`download.html${MOVED[location.hash]}`);
+  };
+  addEventListener('hashchange', forward);
+  forward();
+})();
+
+// Downloads. They offer only what is published: the address in <meta name="photank-release-base">,
+// the systems in <meta name="photank-available">.
 // No inline script on the page: strict Content-Security-Policy (audit VULN-070).
 (() => {
   const DOWNLOADS = {
-    mac: {
-      label: 'Mac',
-      href: 'releases/latest/Photank-Mac.pkg',
-      note: 'For macOS 12 or later. Checked by Apple.'
-    },
-    windows: {
-      label: 'Windows',
-      href: 'releases/latest/Photank-Setup.exe',
-      note: 'For Windows 10 and 11. Tried on only one Windows PC so far; see the steps below.'
-    },
-    linux: {
-      label: 'Linux',
-      href: 'releases/latest/photank-linux-amd64.tar.gz',
-      note: 'For 64-bit Intel and AMD computers. See the steps below.'
-    },
-    linuxArm: { // only on download.html
-      label: 'Linux on Arm',
-      href: 'releases/latest/photank-linux-arm64.tar.gz'
-    },
-    android: {
-      label: 'Android',
-      href: 'releases/latest/Photank.apk',
-      note: 'Install Photank on your computer first. Android will ask you to allow installs from your browser.'
-    }
+    mac: { href: 'releases/latest/Photank-Mac.pkg' },
+    windows: { href: 'releases/latest/Photank-Setup.exe' },
+    linux: { href: 'releases/latest/photank-linux-amd64.tar.gz' },
+    linuxArm: { href: 'releases/latest/photank-linux-arm64.tar.gz' },
+    android: { href: 'releases/latest/Photank.apk' }
   };
+
+  const agent = `${navigator.userAgentData?.platform || navigator.platform || ''} ${navigator.userAgent}`.toLowerCase();
+  const onAndroid = /android/.test(agent);
+  const onIphone = /iphone|ipad/.test(agent);
+  const onPhone = onAndroid || onIphone;
+  const computer = /win/.test(agent) ? 'windows' : /linux/.test(agent) && !onAndroid ? 'linux' : 'mac';
+  if (document.getElementById('systems')) downloadPage();
 
   // Audit VULN-011: an https address, or this computer for local testing. Nothing else.
   const base = (document.querySelector('meta[name="photank-release-base"]')?.content || '').trim().replace(/\/$/, '');
@@ -37,69 +40,57 @@
   const available = Object.keys(DOWNLOADS).filter(key => listed.includes(key));
   if (!safe.test(base) || base.includes('..') || available.length === 0) return;
 
-  const url = key => DOWNLOADS[key].href.replace('releases/latest', base);
-  const agent = `${navigator.userAgentData?.platform || navigator.platform || ''} ${navigator.userAgent}`.toLowerCase();
-  const onAndroid = /android/.test(agent);
-  const onIphone = /iphone|ipad/.test(agent);
-  const own = /win/.test(agent) ? 'windows' : /linux/.test(agent) && !onAndroid ? 'linux' : 'mac';
+  for (const link of document.querySelectorAll('[data-file]')) {
+    const key = link.dataset.file;
+    if (available.includes(key)) {
+      link.href = DOWNLOADS[key].href.replace('releases/latest', base);
+    } else {
+      link.replaceWith(Object.assign(document.createElement('strong'), { textContent: 'Not available yet' }));
+    }
+  }
+  const test = /\/test-(\d+)$/.exec(base);
+  for (const pill of document.querySelectorAll('.version')) {
+    pill.textContent = test ? `Test version ${test[1]}` : '';
+    pill.hidden = !test;
+  }
   const checksums = document.getElementById('checksums');
-  checksums.href = `${base}/SHA256SUMS`;
-  checksums.hidden = false;
-  if (onAndroid || onIphone) offerSend();
-  if (document.getElementById('systems')) return downloadPage();
-
-  const note = (id, key) => { document.getElementById(id).textContent = DOWNLOADS[key].note; };
-
-  // The phone app and the computer app are both needed, so each has its own card.
-  const computers = available.filter(key => key !== 'android' && key !== 'linuxArm');
-  const first = computers.includes(own) ? own : computers[0];
-  const row = document.getElementById('computers');
-  for (const key of [first, ...computers.filter(k => k !== first)].filter(Boolean)) {
-    const link = Object.assign(document.createElement('a'), { href: url(key), textContent: DOWNLOADS[key].label, className: key === first && !onAndroid && !onIphone ? 'btn' : 'btn quiet' });
-    link.setAttribute('aria-label', `Download for ${DOWNLOADS[key].label}`);
-    row.append(link, ' ');
+  if (checksums) {
+    checksums.href = `${base}/SHA256SUMS`;
+    checksums.hidden = false;
   }
-  document.getElementById('for-computer').hidden = !first;
-  document.getElementById('for-phone').hidden = !available.includes('android');
-  if (first) note('download-note', first);
-  const phoneButton = document.getElementById('download-phone');
-  phoneButton.href = url('android');
-  phoneButton.setAttribute('aria-label', 'Download for Android');
-  note('phone-note', 'android');
-
-  // Suggest what fits the device this page is open on.
-  const iphoneButton = document.getElementById('download-iphone');
-  iphoneButton.setAttribute('aria-label', 'Get the iPhone test version');
-  if (onAndroid) {
-    iphoneButton.hidden = true;
-  } else if (onIphone) {
-    phoneButton.hidden = true;
-    document.getElementById('phone-note').textContent =
-      'Install TestFlight from the App Store first, then tap iPhone. Install Photank on your computer too.';
-  } else {
-    // On a computer the phone apps are no use: say how to get them onto the phone.
-    phoneButton.className = 'btn quiet';
-    iphoneButton.className = 'btn quiet';
-    document.getElementById('phone-note').textContent =
-      'Open photank.com on your phone to install it there. Install Photank on this computer first.';
+  const released = document.getElementById('released');
+  if (released) {
+    released.hidden = false;
+    document.getElementById('soon').hidden = true;
   }
 
-  // The button at the top goes straight to this device's app.
-  const mine = onAndroid ? 'android' : onIphone ? undefined : first;
-  if (available.includes(mine)) {
-    const hero = document.getElementById('hero-download');
-    hero.textContent = `Download for ${DOWNLOADS[mine].label}`;
-    hero.href = url(mine);
-  } else if (onIphone) {
-    const hero = document.getElementById('hero-download');
-    hero.textContent = 'Get Photank for iPhone';
-    hero.href = iphoneButton.href;
-  }
-  document.getElementById('soon').hidden = true;
-  document.getElementById('released').hidden = false;
+  function downloadPage() {
+    for (const list of document.querySelectorAll('.tabs')) showTabs(list, onIphone ? ['iphone', computer] : [computer, 'android']);
+    if (onPhone) offerSend();
+    // On a computer the phone apps would land in the wrong place: the code above them is the way.
+    else for (const buttons of document.querySelectorAll('.phone-only')) buttons.hidden = true;
 
-  // On a phone: Photank is needed on the computer too, so send the page there.
+    const copy = document.getElementById('copy-command');
+    copy.hidden = !navigator.clipboard;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('linux-command').textContent);
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Select the lines and copy them';
+      }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 3000);
+    });
+  }
+
+  // On a phone the computer downloads are no use: send the page to the computer instead.
+  // An address that names a computer (#windows) still shows it.
   function offerSend() {
+    const systems = document.getElementById('systems');
+    const named = () => location.hash.length > 1 && systems.contains(document.getElementById(location.hash.slice(1)));
+    systems.hidden = !named();
+    addEventListener('hashchange', () => { if (named()) systems.hidden = false; });
+    document.getElementById('scan').hidden = true;
     document.getElementById('on-phone').hidden = false;
     const sendNote = document.getElementById('send-note');
     document.getElementById('send-link').addEventListener('click', async () => {
@@ -118,42 +109,8 @@
     });
   }
 
-  // download.html: real files behind the buttons.
-  function downloadPage() {
-    for (const link of document.querySelectorAll('[data-file]')) {
-      const key = link.dataset.file;
-      if (available.includes(key)) {
-        link.href = url(key);
-      } else {
-        link.replaceWith(Object.assign(document.createElement('strong'), { textContent: 'Not available yet' }));
-      }
-    }
-    const test = /\/test-(\d+)$/.exec(base);
-    for (const pill of document.querySelectorAll('.version')) {
-      pill.textContent = test ? `Test version ${test[1]}` : '';
-      pill.hidden = !test;
-    }
-    const onPhone = onAndroid || onIphone;
-    document.getElementById('phone').hidden = onPhone;
-    for (const hint of document.querySelectorAll('.on-computer')) hint.hidden = onPhone;
-    showTabs(onAndroid ? 'android' : onIphone ? 'iphone' : own);
-
-    const copy = document.getElementById('copy-command');
-    copy.hidden = !navigator.clipboard;
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(document.getElementById('linux-command').textContent);
-        copy.textContent = 'Copied';
-      } catch {
-        copy.textContent = 'Select the lines and copy them';
-      }
-      setTimeout(() => { copy.textContent = 'Copy'; }, 3000);
-    });
-  }
-
   // One system at a time, starting with this device's, or the one in the address (#windows).
-  function showTabs(mine) {
-    const list = document.getElementById('tabs');
+  function showTabs(list, mine) {
     const tabs = [...list.children];
     const key = tab => tab.hash.slice(1);
     const show = (chosen, focus) => {
@@ -167,7 +124,6 @@
     };
     const pick = (tab, focus) => { show(tab, focus); history.replaceState(null, '', tab.hash); };
     list.setAttribute('role', 'tablist');
-    list.setAttribute('aria-label', 'Your device');
     for (const tab of tabs) {
       const panel = document.getElementById(key(tab));
       tab.setAttribute('role', 'tab');
@@ -185,21 +141,12 @@
     });
     const named = () => tabs.find(tab => tab.hash === location.hash);
     addEventListener('hashchange', () => { if (named()) show(named()); });
-    show(named() || tabs.find(tab => key(tab) === mine));
+    show(named() || tabs.find(tab => mine.includes(key(tab))));
   }
 })();
 
-// A link to the steps for one system (./#steps-mac) opens them.
-(() => {
-  const open = () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target?.tagName === 'DETAILS') target.open = true;
-    return target;
-  };
-  addEventListener('hashchange', open);
-  // Coming from another page, the browser's smooth scroll may never start: go there at once.
-  open()?.scrollIntoView({ behavior: 'instant' });
-})();
+// Coming from another page, the browser's smooth scroll may never start: go there at once.
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
 
 // The demo: one large button to start it, then the browser's own controls.
 (() => {

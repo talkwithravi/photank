@@ -9,7 +9,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
   <title>Photank: all your family's photos on your own computer</title>
-  <meta name="description" content="Photank backs up every phone in the family to your own computer at home. See photos from all your devices in one place. Full quality, no cloud.">
+  <meta name="description" content="Photank backs up the photos and videos on your family's phones to your own computer at home, over Wi-Fi. Full quality, no cloud.">
   <link rel="canonical" href="https://photank.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://photank.com/">
@@ -21,218 +21,75 @@
        photank-available lists what is there: mac, windows, linux, android. -->
   <meta name="photank-release-base" content="https://github.com/talkwithravi/photank/releases/download/test-10">
   <meta name="photank-available" content="mac,windows,linux,android">
-  <link rel="stylesheet" href="site.css?v=be9749b900">
+  <link rel="stylesheet" href="site.css?v=847639287c">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=0528a47e57">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=08f16f27e1">
 </head>
 <body>
-  <!-- Drawn pictures, so the page needs no one's real photos. -->
-  <svg class="symbols" aria-hidden="true" focusable="false">
-    <symbol id="p-beach" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#ffd9a0"/><circle cx="43" cy="17" r="8" fill="#fff3c9"/><rect y="30" width="60" height="16" fill="#3f9db3"/><path d="M0 46q15-6 30 0t30 0v14H0z" fill="#f3c88b"/><path d="M14 52V34" stroke="#7a3b24" stroke-width="2"/><path d="M4 36a10 8 0 0 1 20 0z" fill="#e2574c"/></symbol>
-    <symbol id="p-hills" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#bfe0f2"/><path d="M0 44 17 18l13 18 9-11 21 25v10H0z" fill="#5d7fa3"/><path d="m17 18 6 8-5 2-6-2z" fill="#fff"/><path d="M0 48q20-10 60 2v10H0z" fill="#4c9366"/></symbol>
-    <symbol id="p-cake" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#f7c6d4"/><rect x="13" y="32" width="34" height="18" rx="3" fill="#fff"/><path d="M13 38q4 6 8.500 0t8.500 0 8.500 0 8.500 0v-3a3 3 0 0 0-3-3H16a3 3 0 0 0-3 3z" fill="#c2406f"/><path d="M22 32v-9M30 32v-9M38 32v-9" stroke="#8f2a5b" stroke-width="2.500"/><g fill="#ffb347"><circle cx="22" cy="20" r="2.500"/><circle cx="30" cy="20" r="2.500"/><circle cx="38" cy="20" r="2.500"/></g></symbol>
-    <symbol id="p-dog" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#cfe8cf"/><path d="M0 46h60v14H0z" fill="#7fb77e"/><circle cx="30" cy="31" r="13" fill="#c98a4b"/><path d="M18 22q-7 2-5 15 6 0 8-8zM42 22q7 2 5 15-6 0-8-8z" fill="#8a5629"/><circle cx="25" cy="29" r="1.800" fill="#2b1026"/><circle cx="35" cy="29" r="1.800" fill="#2b1026"/><ellipse cx="30" cy="35" rx="3" ry="2.200" fill="#2b1026"/></symbol>
-    <symbol id="p-night" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#1f2757"/><circle cx="45" cy="14" r="6" fill="#ffe9b0"/><path d="M4 60V34h11v26zM18 60V24h12v36zM33 60V38h10v22zM46 60V28h11v32z" fill="#39437f"/><path d="M8 39h3M8 46h3M22 30h4M22 38h4M22 46h4M36 44h4M50 34h4M50 42h4" stroke="#ffcf6b" stroke-width="2.500"/></symbol>
-    <symbol id="p-flower" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#e4d7f5"/><path d="M30 34v26" stroke="#4c9366" stroke-width="3"/><g fill="#e2574c"><circle cx="30" cy="17" r="7"/><circle cx="20" cy="24" r="7"/><circle cx="24" cy="35" r="7"/><circle cx="36" cy="35" r="7"/><circle cx="40" cy="24" r="7"/></g><circle cx="30" cy="27" r="6" fill="#ffcf6b"/></symbol>
-    <symbol id="p-sunset" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#f0735a"/><rect width="60" height="22" fill="#7a2f66"/><rect y="20" width="60" height="10" fill="#b5446a"/><circle cx="30" cy="38" r="11" fill="#ffd27a"/><rect y="40" width="60" height="20" fill="#43205c"/><path d="M22 45h16M25 50h10" stroke="#ffd27a" stroke-width="2"/></symbol>
-    <symbol id="p-food" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#b9d8d3"/><circle cx="30" cy="31" r="20" fill="#fff"/><circle cx="30" cy="31" r="14" fill="#f4a259"/><circle cx="25" cy="27" r="3.500" fill="#c8443b"/><circle cx="35" cy="30" r="3.500" fill="#c8443b"/><circle cx="28" cy="37" r="3.500" fill="#c8443b"/><path d="m33 22 5 2M22 34l3 3" stroke="#4c9366" stroke-width="3" stroke-linecap="round"/></symbol>
-    <symbol id="p-balloon" viewBox="0 0 60 60" preserveAspectRatio="xMidYMid slice"><rect width="60" height="60" fill="#9fd0ee"/><ellipse cx="14" cy="46" rx="10" ry="4" fill="#fff"/><ellipse cx="47" cy="14" rx="9" ry="4" fill="#fff"/><path d="M30 8a15 15 0 0 1 15 15c0 8-8 12-10 17H25c-2-5-10-9-10-17A15 15 0 0 1 30 8z" fill="#e2574c"/><path d="M30 8c-6 4-7 24-3 32h6c4-8 3-28-3-32z" fill="#ffcf6b"/><rect x="26" y="43" width="8" height="7" rx="1.500" fill="#7a3b24"/></symbol>
-  </svg>
   <header class="site-header"><div class="wrap">
     <a class="brand" href="./"><img src="icon-128.png?v=57a63d0269" alt="" width="36" height="36">Photank</a>
     <nav aria-label="Main">
-      <a href="#setup">Set up</a>
+      <a href="#how">How it works</a>
       <a href="#questions">Questions</a>
-      <a href="privacy.html">Privacy</a>
+      <a href="download.html#help">Help</a>
       <a class="btn small" href="download.html">Get Photank</a>
     </nav>
   </div></header>
 
   <main>
-    <div class="wrap hero">
-      <div>
-        <h1><span>Every phone.</span> <span>Every photo.</span> <span>One home.</span></h1>
-        <p class="lead">Photank backs up your whole family's phones to your own computer. See photos from all your devices together, in full quality, with no cloud.</p>
-
-        <p class="actions">
-          <a class="btn" id="hero-download" href="download.html">Get Photank</a>
-          <a class="btn quiet" href="download.html">All downloads</a>
-        </p>
-        <p class="watch"><a href="#demo">Watch the 30-second demo</a></p>
-        <p class="meta" id="hero-note">For Mac, Windows, Linux, Android and iPhone.</p>
-      </div>
-
-      <svg class="hero-art" viewBox="0 0 480 450" role="img" aria-label="Three family phones sending their photos to one computer">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ff7555"/><stop offset="0.5" stop-color="#a23a61"/><stop offset="1" stop-color="#380454"/>
-          </linearGradient>
-        </defs>
-        <rect width="480" height="450" fill="url(#g)"/>
-        <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12">
-          <path class="flow" d="M88 192c0 34 70 30 106 62"/><path class="flow" d="M240 174v72"/><path class="flow" d="M392 192c0 34-70 30-106 62"/>
-        </g>
-        <g transform="translate(40 36)"><rect width="96" height="150" rx="17" fill="#fff"/><rect x="7" y="8" width="82" height="134" rx="11" fill="#f5eef0"/><svg x="13" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-beach" width="33" height="33"/></svg><svg x="49" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-cake" width="33" height="33"/></svg><svg x="13" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-dog" width="33" height="33"/></svg><svg x="49" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-flower" width="33" height="33"/></svg><svg x="13" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-hills" width="33" height="33"/></svg><svg x="49" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-food" width="33" height="33"/></svg><text x="48" y="24" text-anchor="middle" fill="#2b1026" font-size="11" font-weight="700">Mum</text></g>
-        <g transform="translate(192 20)"><rect width="96" height="150" rx="17" fill="#fff"/><rect x="7" y="8" width="82" height="134" rx="11" fill="#f5eef0"/><svg x="13" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-night" width="33" height="33"/></svg><svg x="49" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-hills" width="33" height="33"/></svg><svg x="13" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-sunset" width="33" height="33"/></svg><svg x="49" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-balloon" width="33" height="33"/></svg><svg x="13" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-dog" width="33" height="33"/></svg><svg x="49" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-beach" width="33" height="33"/></svg><text x="48" y="24" text-anchor="middle" fill="#2b1026" font-size="11" font-weight="700">Dad</text></g>
-        <g transform="translate(344 36)"><rect width="96" height="150" rx="17" fill="#fff"/><rect x="7" y="8" width="82" height="134" rx="11" fill="#f5eef0"/><svg x="13" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-balloon" width="33" height="33"/></svg><svg x="49" y="31" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-food" width="33" height="33"/></svg><svg x="13" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-cake" width="33" height="33"/></svg><svg x="49" y="67" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-sunset" width="33" height="33"/></svg><svg x="13" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-flower" width="33" height="33"/></svg><svg x="49" y="103" width="33" height="33"><rect width="33" height="33" fill="#fff"/><use href="#p-night" width="33" height="33"/></svg><text x="48" y="24" text-anchor="middle" fill="#2b1026" font-size="11" font-weight="700">Maya</text></g>
-        <rect x="112" y="256" width="256" height="146" rx="14" fill="#fff"/>
-        <rect x="121" y="265" width="238" height="128" rx="8" fill="#f5eef0"/>
-        <path d="M90 408h300l-10 14a9 9 0 0 1-7 4H107a9 9 0 0 1-7-4z" fill="#fff"/>
-        <text x="133" y="285" fill="#2b1026" font-size="13" font-weight="700">Everyone's photos</text>
-        <svg x="133.0" y="295" width="39" height="39"><use href="#p-beach" width="39" height="39"/></svg>
-        <svg x="176.5" y="295" width="39" height="39"><use href="#p-cake" width="39" height="39"/></svg>
-        <svg x="220.0" y="295" width="39" height="39"><use href="#p-dog" width="39" height="39"/></svg>
-        <svg x="263.5" y="295" width="39" height="39"><use href="#p-hills" width="39" height="39"/></svg>
-        <svg x="307.0" y="295" width="39" height="39"><use href="#p-night" width="39" height="39"/></svg>
-        <svg x="133.0" y="340" width="39" height="39"><use href="#p-flower" width="39" height="39"/></svg>
-        <svg x="176.5" y="340" width="39" height="39"><use href="#p-sunset" width="39" height="39"/></svg>
-        <svg x="220.0" y="340" width="39" height="39"><use href="#p-balloon" width="39" height="39"/></svg>
-        <svg x="263.5" y="340" width="39" height="39"><use href="#p-food" width="39" height="39"/></svg>
-        <svg x="307.0" y="340" width="39" height="39"><use href="#p-hills" width="39" height="39"/></svg>
-        <circle cx="360" cy="260" r="20" fill="#23875f" stroke="#fff" stroke-width="4"/>
-        <path d="m351 260 7 7 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-
-    <section class="band dark" id="demo"><div class="wrap">
-      <h2 class="center">See how it works in 30 seconds</h2>
-      <figure class="video">
+    <section class="wrap hero">
+      <p><a class="pill" href="download.html"><i></i>Test version: keep your current photo backup running too<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <h1>Back up your family's photos to your own computer</h1>
+      <p class="lead">Photank copies the photos and videos on every phone in your home to your computer, over your Wi&#8209;Fi. Full quality, no cloud.</p>
+      <p class="actions">
+        <a class="btn" href="download.html">Get Photank<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg></a>
+        <a class="btn plain" href="#how">See how it works</a>
+      </p>
+      <p class="meta">For Mac, Windows, Linux, Android and iPhone</p>
+      <figure class="video" id="demo">
         <video id="demo-video" src="demo.mp4?v=3020c8211f" poster="demo.jpg?v=91f2948532" width="1280" height="720" controls muted playsinline preload="none" aria-describedby="demo-text"></video>
-        <button type="button" id="demo-play" aria-label="Play the demo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        <figcaption id="demo-text">An illustrated example with no sound: install Photank, scan the code on the computer, sign in on the phone, and back up over home Wi&#8209;Fi.</figcaption>
+        <button type="button" id="demo-play" class="btn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the demo</button>
+        <figcaption id="demo-text">See it in 30 seconds: a drawn example, without sound.</figcaption>
       </figure>
-    </div></section>
+    </section>
 
-    <section class="band soft" id="why"><div class="wrap">
-      <h2 class="center">Made to keep photos safe</h2>
+    <section class="wrap band" id="how">
+      <h2 class="center">Set up once, then leave it running</h2>
+      <ol class="card rows">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="10" rx="1.500"/><path d="M2.500 18.500h19"/></svg><div><h3>1. Install it</h3><p>Put Photank on your computer and on each phone.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg><div><h3>2. Scan once</h3><p>Point the phone at the code on your computer, then sign in with Google or Apple.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/></svg><div><h3>3. That's it</h3><p>New photos are backed up when your phone is at home on the Wi&#8209;Fi and your computer is on.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="wrap band" id="why">
+      <h2 class="center">Your photos, kept at home</h2>
       <ul class="reasons">
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m4 18 5.500-5 3.500 3 3-2.500 4.500 4"/></svg><div><h3>Full quality</h3><p>Photos, Live Photos and 4K videos are saved exactly as they are on your phone. Nothing is shrunk.</p></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5.500 9.500V20h13V9.500"/><path d="M9 14.500a4.200 4.200 0 0 1 6 0M12 17.200v.1"/></svg><div><h3>No cloud needed</h3><p>Photos go straight to your computer over your home Wi&#8209;Fi. There is no storage plan to pay for.</p></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.500c0 4.300 3 7.700 7 9.500 4-1.800 7-5.200 7-9.500V6z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg><div><h3>Lost your phone?</h3><p>Your photos are still on your computer. Sign in on a new phone and they are all there again.</p></div></li>
+        <li class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="m4 18 5.500-5 3.500 3 3-2.500 4.500 4"/></svg><h3>Full quality</h3><p>Photos, Live Photos and 4K videos are saved exactly as they are on your phone. Nothing is shrunk.</p></li>
+        <li class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5.500 9.500V20h13V9.500"/><path d="M9 14.500a4.200 4.200 0 0 1 6 0M12 17.200v.1"/></svg><h3>No cloud needed</h3><p>Photos go straight from the phone to your computer. There is no storage plan to pay for.</p></li>
+        <li class="card"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.500c0 4.300 3 7.700 7 9.500 4-1.800 7-5.200 7-9.500V6z"/><path d="m9 12 2.200 2.200L15.500 10"/></svg><h3>Safe if you lose a phone</h3><p>The photos already backed up are still on your computer. Sign in on a new phone to see them again.</p></li>
       </ul>
-    </div></section>
+      <div class="card needs">
+        <h3>What you need</h3>
+        <ul class="ticks">
+          <li>A computer at home with room for your photos, or an external drive</li>
+          <li>Phones and computer on the same home Wi&#8209;Fi</li>
+          <li>A Google account to sign in on the phone, or an Apple account on iPhone</li>
+        </ul>
+      </div>
+    </section>
 
-    <section class="band glow" id="install"><div class="wrap">
-      <h2 class="center">Get Photank</h2>
-      <p class="center lead">You need it on your computer and on each phone. This is a test version.</p>
-      <div class="card" id="on-phone" hidden>
-        <h3>You are on your phone</h3>
-        <p>Photank also needs to be on your computer at home: that is where your photos are saved. Send yourself this page and open it on the computer.</p>
-        <p class="buttons"><button class="btn" id="send-link" type="button">Send this page to my computer</button></p>
-        <p class="meta" id="send-note" aria-live="polite"></p>
-      </div>
-      <div id="released" hidden><div class="downloads">
-        <div class="card" id="for-computer">
-          <h3>1. On your computer</h3>
-          <p class="buttons" id="computers"></p>
-          <p class="meta" id="download-note"></p>
-        </div>
-        <div class="card" id="for-phone">
-          <h3>2. On your phone</h3>
-          <p class="buttons"><a class="btn" id="download-phone" href="#install">Android</a> <a class="btn" id="download-iphone" href="https://testflight.apple.com/join/WFzMjsNm">iPhone</a></p>
-          <p class="meta" id="phone-note"></p>
-        </div>
-      </div></div>
-      <div class="card" id="soon">
-        <h3>Downloads</h3>
-        <p>Every file for Mac, Windows, Linux and Android is on the <a href="https://github.com/talkwithravi/photank/releases">release page</a>. Turn on JavaScript here and this page picks the right one for you.</p>
-      </div>
-      <p class="center fine"><a href="#setup">How to set it up</a> <a href="download.html">All downloads</a> <a id="checksums" href="#install" hidden>File checksums</a></p>
-    </div></section>
-
-    <section class="band surface" id="setup"><div class="wrap split">
-      <div class="side">
-        <h2>Set it up</h2>
-        <p>Install it on your computer and phone, then scan once.</p>
-        <p class="notice"><strong>This is a test version.</strong> Keep your current photo backup running while you try it, and do not use Free up space on photos you have nowhere else.</p>
-      </div>
-      <ol class="steps setup">
-          <li>
-            <h3>Install it on your computer</h3>
-            <p>Download it above, then open the steps for your computer. When Photank opens it shows a code to scan: leave it open. You don't need an account on the computer.</p>
-            <details id="steps-mac">
-              <summary>Steps for Mac</summary>
-              <ol>
-                <li>Open <code>Photank-Mac.pkg</code> from your Downloads.</li>
-                <li>Click <strong>Continue</strong>, then <strong>Install</strong>, and type your Mac's password when asked.</li>
-                <li>If asked about the local network or incoming connections, choose <strong>Allow</strong>.</li>
-              </ol>
-            </details>
-            <details id="steps-windows">
-              <summary>Steps for Windows</summary>
-              <p>We have tried this version on only one Windows PC so far, so you may run into problems.</p>
-              <ol>
-                <li>Open <code>Photank-Setup.exe</code> from your Downloads.</li>
-                <li>If Windows shows a blue warning, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-                <li>Click <strong>Install</strong>, then <strong>Finish</strong>. It works on Intel, AMD and ARM PCs and needs no administrator.</li>
-                <li>If asked about the firewall, keep <strong>Private networks</strong> ticked and choose <strong>Allow</strong>.</li>
-              </ol>
-            </details>
-            <details id="steps-linux">
-              <summary>Steps for Linux</summary>
-              <p>For 64-bit Intel and AMD computers. Open a terminal and run these two lines:</p>
-              <pre><code>mkdir -p ~/photank &amp;&amp; tar -xzf ~/Downloads/photank-linux-amd64.tar.gz -C ~/photank
-bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
-              <p>If you use a firewall, allow TCP port 9443 and UDP port 5353 on your home network.</p>
-            </details>
-          </li>
-          <li>
-            <h3>Install it on your phone</h3>
-            <details id="steps-android">
-              <summary>Steps for Android</summary>
-              <ol>
-                <li>On your phone, open <strong>photank.com</strong> and tap <strong>Android</strong>.</li>
-                <li>Open the downloaded <code>Photank.apk</code>, from the notification or your Downloads.</li>
-                <li>If Android says it can't install apps from this source, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, go back and tap <strong>Install</strong>. You can turn it off again afterwards.</li>
-                <li>If Google Play Protect warns about an unknown app, tap <strong>More details</strong>, then <strong>Install anyway</strong>. Photank is not in the Play Store yet.</li>
-              </ol>
-            </details>
-            <details id="steps-iphone">
-              <summary>Steps for iPhone</summary>
-              <ol>
-                <li>Install <a href="https://apps.apple.com/app/testflight/id899247664">TestFlight</a> from the App Store: Apple's free app for test versions.</li>
-                <li>On your iPhone, open <strong>photank.com</strong> and tap <strong>iPhone</strong>. TestFlight opens.</li>
-                <li>Tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
-              </ol>
-            </details>
-          </li>
-          <li>
-            <h3>Connect your phone</h3>
-            <p>Put your phone and computer on the same home Wi&#8209;Fi, not a guest network. Then open Photank on your phone:</p>
-            <ol>
-              <li><strong>Scan the code</strong> on your computer's screen.</li>
-              <li><strong>Sign in</strong>. Use the same account on all your phones.</li>
-              <li><strong>Allow</strong> access to all your photos, and on iPhone also to devices on your local network.</li>
-            </ol>
-            <p class="meta">Can't scan? Tap <strong>Find my computer on Wi&#8209;Fi</strong>, then choose <strong>Approve</strong> on your computer.</p>
-          </li>
-          <li>
-            <h3>Let the first backup finish</h3>
-            <p>It starts by itself. A big library can take a few hours: keep the phone on the charger with Photank open, and the computer on. When it is done, your phone shows <strong>Backed up</strong> and your computer shows your phone with its photos.</p>
-            <p>After that, new photos are backed up when your phone is at home on the Wi&#8209;Fi and your computer is on. If your phone hasn't backed up for 2 days, it tells you.</p>
-          <details>
-            <summary>If something doesn't work</summary>
-            <ul>
-              <li><strong>The phone can't find the computer:</strong> check both are on the same Wi&#8209;Fi, the computer is awake and Photank is open on it. On iPhone, turn on <strong>Settings &gt; Privacy &amp; Security &gt; Local Network &gt; Photank</strong>.</li>
-              <li><strong>Your photos are on an external drive:</strong> keep it plugged in. If Photank on the computer says it can't find the drive, connect it, and unlock it if your computer asks.</li>
-              <li><strong>Updating:</strong> download the new version from this page and install it over the old one. Your photos, settings and connected phones stay.</li>
-              <li><strong>Still stuck:</strong> ask the person who sent you this link, and say what the screen shows.</li>
-            </ul>
-          </details>
-          </li>
-        </ol>
-    </div></section>
-
-    <section class="band" id="questions"><div class="wrap split">
-      <div class="side">
-        <h2>Questions</h2>
-        
-      </div>
-      <div>
+    <section class="wrap band" id="questions">
+      <h2 class="center">Questions</h2>
+      <div class="card questions">
       <details>
         <summary>Is it really private?</summary>
         <p>Yes. Your photos go straight from your phone to your computer over an encrypted connection. There are no Photank servers, no ads and no third-party tracking.</p>
         <p>You sign in with Google or Apple so your computer knows which phones are yours. No photos are sent to them. You can also choose to keep an encrypted extra copy in your own online storage; that is off unless you set it up. <a href="privacy.html">Read the privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>What if I'm away from home, or the computer is off?</summary>
+        <p>Nothing is lost. New photos wait on your phone and are backed up the next time you are home and the computer is on. Until then they are only on your phone.</p>
       </details>
       <details>
         <summary>Can my family see my photos?</summary>
@@ -245,7 +102,6 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
       <details>
         <summary>Where are my photos saved?</summary>
         <p>In <code>Pictures/Photank-Vault</code> on your computer, or any folder or external drive you pick under Settings in Photank on your computer.</p>
-        <p>On an external drive, keep it plugged in. If the drive has a password, a Mac asks for it after every restart and backups wait until you type it: tick <strong>Remember this password in my keychain</strong> once, and the drive opens by itself.</p>
       </details>
       <details>
         <summary>Should I keep a second copy?</summary>
@@ -256,19 +112,35 @@ bash ~/photank/install.sh --bundle-dir ~/photank</code></pre>
         <p>No. Photank works alongside them and gives you a full-quality copy at home.</p>
       </details>
       <details>
+        <summary>Why does Windows or Android warn me when I install it?</summary>
+        <p>Windows shows a blue warning for apps it does not know yet, and that includes <code>Photank-Setup.exe</code>. Android warns about every app that does not come from the Play Store. The <a href="download.html">Get Photank</a> page shows what to choose.</p>
+      </details>
+      <details>
         <summary>How do I delete my account?</summary>
-        <p>In the app, open Settings, then Account &amp; Devices, then Delete Account. <a href="delete-account.html">See all the steps</a>.</p>
+        <p>In the app, open Settings, then Account &amp; sharing, then Delete account. <a href="delete-account.html">See all the steps</a>.</p>
       </details>
       </div>
-    </div></section>
+    </section>
+
+    <section class="wrap band center" id="install">
+      <h2>Ready to try it?</h2>
+      <!-- site.js shows this when there is a release to download. -->
+      <div id="released" hidden>
+        <p class="lead">Start on your computer. The page takes you through each step.</p>
+        <p class="actions"><a class="btn" href="download.html">Get Photank<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg></a></p>
+        <p><span class="version" hidden></span></p>
+      </div>
+      <p id="soon">See the <a href="download.html">download page</a>.</p>
+    </section>
   </main>
 
   <footer class="site-footer"><div class="wrap">
     <span>Photank</span>
+    <a href="download.html#help">Help</a>
     <a href="privacy.html">Privacy</a>
     <a href="delete-account.html">Delete account</a>
     <a href="mailto:photank.support@gmail.com">photank.support@gmail.com</a>
   </div></footer>
-  <script src="site.js?v=a23f023466"></script>
+  <script src="site.js?v=2be8a80055"></script>
 </body>
 </html>
